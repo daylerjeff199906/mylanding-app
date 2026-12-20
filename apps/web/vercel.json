@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "josesantos\\.site" }],
+      "destination": "https://www.josesantos.site/:path*",
+      "permanent": true
+    },
+    { "source": "/en/contacto", "destination": "/en/contact", "permanent": true },
+    { "source": "/en/proyectos", "destination": "/en/work", "permanent": true }
+  ]
+}

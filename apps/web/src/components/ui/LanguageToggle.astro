@@ -1,6 +1,7 @@
 ---
 import type { SupportedLocale } from "@platform/types";
 import FlagIcon from "./FlagIcon.astro";
+import { getLanguageOptions } from "../../lib/seo";
 
 interface Props {
   currentLocale: SupportedLocale;
@@ -15,25 +16,12 @@ export interface LanguageOption {
   url: string;
 }
 
-const pathname = Astro.url.pathname;
-let esUrl = "/";
-let enUrl = "/en";
-
-if (pathname.includes("/contacto") || pathname.includes("/contact")) {
-  esUrl = "/contacto";
-  enUrl = "/en/contact";
-} else if (pathname.includes("/proyectos") || pathname.includes("/work")) {
-  esUrl = "/proyectos";
-  enUrl = "/en/work";
-} else if (pathname.includes("/manifiesto")) {
-  esUrl = "/manifiesto";
-  enUrl = "/en/manifiesto";
-}
-
-const languages: LanguageOption[] = [
-  { code: "es", label: "ES", name: "Español", url: esUrl },
-  { code: "en", label: "EN", name: "English", url: enUrl }
-];
+const languages: LanguageOption[] = getLanguageOptions(Astro.url.pathname).map(({ code, url }) => ({
+  code,
+  label: code.toUpperCase(),
+  name: code === "es" ? "Español" : "English",
+  url
+}));
 
 const currentLang = languages.find((l) => l.code === currentLocale) || languages[0];
 ---

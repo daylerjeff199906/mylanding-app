@@ -1,4 +1,5 @@
 ---
+import { professionalIdentity as identity } from "@platform/content";
 import type { I18nContact, I18nSiteInfo } from "@platform/types";
 import { ArrowDownLeft, ArrowUpRight, ArrowUp } from "lucide-astro";
 
@@ -13,9 +14,9 @@ const isEn = Astro.url.pathname.startsWith("/en");
 const headingLine1 = data.headingLine1 || (isEn ? "Let's work" : "Trabajemos");
 const headingLine2 = data.headingLine2 || (isEn ? "together" : "juntos");
 const ctaButton = data.ctaButton || (isEn ? "Get in touch" : "Hablemos");
-const email = data.email || "daylersan@gmail.com";
-const phone = data.phone || "+51 966 870 897";
-const location = data.location || (isEn ? "Lima, Peru" : "Lima, Perú");
+const email = data.email || identity.email;
+const phone = data.phone || identity.phone;
+const location = data.location || identity.location[isEn ? "en" : "es"];
 const contactUrl = isEn ? "/en/contact" : "/contacto";
 const cleanPhone = phone.replace(/[^\d+]/g, "");
 const waNumber = cleanPhone.replace("+", "");
@@ -122,12 +123,12 @@ const waNumber = cleanPhone.replace("+", "");
         <span class="w-2 h-2 rounded-full bg-[#39FF14]"></span>
         <span>{location}</span>
         <span>·</span>
-        <span id="local-clock" data-base-time="17:48">17:48 COT (UTC-5)</span>
+        <span id="local-clock" data-time-zone={identity.timeZone} data-time-zone-label={identity.timeZoneLabel}>{identity.timeZoneLabel}</span>
       </div>
 
       <div class="flex flex-wrap gap-6 text-white/70">
         <a
-          href="https://www.linkedin.com/in/josé-jefferson-santos-panaifo-3668a7246"
+          href={identity.profiles.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           class="hover:text-white transition-colors inline-flex items-center gap-1"
@@ -136,7 +137,7 @@ const waNumber = cleanPhone.replace("+", "");
           <ArrowUpRight class="w-3 h-3" />
         </a>
         <a
-          href="https://github.com"
+          href={identity.profiles.github}
           target="_blank"
           rel="noopener noreferrer"
           class="hover:text-white transition-colors inline-flex items-center gap-1"
@@ -145,7 +146,7 @@ const waNumber = cleanPhone.replace("+", "");
           <ArrowUpRight class="w-3 h-3" />
         </a>
         <a
-          href="https://www.tiktok.com/@daylerjeff"
+          href={identity.profiles.tiktok}
           target="_blank"
           rel="noopener noreferrer"
           class="hover:text-white transition-colors inline-flex items-center gap-1"
@@ -163,7 +164,7 @@ const waNumber = cleanPhone.replace("+", "");
       </div>
 
       <p class="text-white/40">
-        © {new Date().getFullYear()} {site.brandName}.
+        © {new Date().getFullYear()} {site.fullName}.
       </p>
     </div>
   </div>
@@ -178,12 +179,12 @@ const waNumber = cleanPhone.replace("+", "");
     try {
       const now = new Date();
       const timeStr = now.toLocaleTimeString("es-PE", {
-        timeZone: "America/Lima",
+        timeZone: clockEl.dataset.timeZone || "America/Lima",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
       });
-      clockEl.textContent = `${timeStr} COT (UTC-5)`;
+      clockEl.textContent = `${timeStr} ${clockEl.dataset.timeZoneLabel || "PET (UTC-5)"}`;
     } catch {
       // Fallback
     }

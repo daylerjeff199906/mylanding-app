@@ -27,3 +27,5 @@ export * from "./data/talks";
 export * from "./data/activities";
 export * from "./data/now";
 export { esDictionary, enDictionary };
+
+export { professionalIdentity } from "./data/identity";
