@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://josesantos.site/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://www.josesantos.site/sitemap.xml

@@ -33,6 +33,12 @@ const eyebrowParts = data.eyebrow
       </div>
     )}
 
+    {data.eyebrowName && data.eyebrowRole && (
+      <p class="text-sm sm:text-base font-sans font-medium text-ink dark:text-[#FAF7EE]">
+        <strong>{data.eyebrowName}</strong><span class="text-muted dark:text-[#949E97]"> — {data.eyebrowRole}</span>
+      </p>
+    )}
+
     <!-- Gran pregunta central en tipografía de alto impacto -->
     <h1
       data-hero-part="lead"

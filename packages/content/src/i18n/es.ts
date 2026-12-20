@@ -1,16 +1,17 @@
+import { professionalIdentity as identity } from "../data/identity";
 import type { I18nDictionary } from "@platform/types";
 import { allProjects, featuredProjects } from "../data/projects";
 
 export const esDictionary: I18nDictionary = {
   locale: "es",
   site: {
-    brandName: "JOSE JEFFERSON SANTOS",
-    fullName: "Jose Jefferson Santos Panaifo",
+    brandName: identity.brandName,
+    fullName: identity.name,
     monogram: "JS",
-    tagline: "Software Engineer · Frontend Architect & Digital Products",
-    defaultTitle: "JOSE JEFFERSON SANTOS // Software Engineer & Frontend Architect (@daylerjeff)",
+    tagline: "Desarrollador de software · Arquitectura frontend · Productos digitales",
+    defaultTitle: "José Santos Panaifo | Desarrollador de software en Perú",
     defaultDescription:
-      "Plataforma oficial de Jose Jefferson Santos Panaifo (@daylerjeff). Ingeniero de Sistemas e Informática especializado en arquitectura frontend, diseño de sistemas y productos digitales de alto impacto institucional y científico."
+      "Desarrollador de software en Iquitos, Perú. Conoce mis aplicaciones web, proyectos de arquitectura frontend y productos digitales. Atención nacional y remota."
   },
   nav: {
     projects: "Proyectos",
@@ -24,6 +25,8 @@ export const esDictionary: I18nDictionary = {
   },
   hero: {
     eyebrow: "Producto · Tecnología · Experiencia",
+    eyebrowName: identity.brandName,
+    eyebrowRole: "Desarrollador de software en Iquitos, Perú",
     headline: "¿Y si lo simple nos acercara a lo que necesitamos?",
     headlineLead: "¿Y si lo simple",
     headlineAccent: "nos acercara a lo que necesitamos?",
@@ -66,14 +69,14 @@ export const esDictionary: I18nDictionary = {
   areas: {
     sectionTag: "Perfil",
     titlePrefix: "Soy",
-    titleName: "JOSÉ JEFFERSON SANTOS",
-    statementLead: "Bachiller de **Ingeniería de Sistemas e Informática**. Desarrollo software enfocado en **entender procesos, detectar mejoras y convertir ideas en productos digitales simples, útiles y sostenibles.**",
+    titleName: identity.brandName,
+    statementLead: "Bachiller en **Ingeniería de Sistemas e Informática por la UNAP**. Desde Iquitos, Loreto, desarrollo software enfocado en **entender procesos, detectar mejoras y convertir ideas en productos digitales simples, útiles y sostenibles.**",
     dedicationTitle: "A lo que me dedico",
     dedicationText: "Desarrollo de software, experiencia de usuario (UX), arquitectura frontend, implementación de funcionalidades y optimización de procesos.",
     areasTitle: "Áreas en las que participo",
     areasList: "Educación · Salud · Datos · Gestión institucional · Productos digitales · Impacto ambiental",
     statementImpact: "Me interesa especialmente construir tecnología que no solo funcione, sino que resuelva mejor, reduzca fricción y genere un impacto positivo en las personas y su entorno.",
-    imageAlt: "José Jefferson Santos - Retrato editorial"
+    imageAlt: identity.name + " — Retrato editorial"
   },
   projects: {
     sectionTag: "Trabajos recientes",
@@ -313,16 +316,16 @@ export const esDictionary: I18nDictionary = {
     headingLine1: "Trabajemos",
     headingLine2: "juntos",
     ctaButton: "Hablemos",
-    email: "daylersan@gmail.com",
-    phone: "+51966870897",
-    phoneDisplay: "+51 966 870 897",
-    location: "Lima, Perú",
-    timeZone: "17:48 COT (UTC-5)",
-    availability: "Disponible para proyectos selectos y consultoría de producto",
+    email: identity.email,
+    phone: identity.phone,
+    phoneDisplay: identity.phoneDisplay,
+    location: identity.location.es,
+    timeZone: identity.timeZoneLabel,
+    availability: "Disponible para proyectos de software en todo Perú y de forma remota",
     arrowLabel: "Contáctame"
   },
   footer: {
-    brandStatement: "JOSE JEFFERSON SANTOS // Jose Jefferson Santos Panaifo (@daylerjeff) · Ingeniero de Software & Arquitectura Frontend.",
+    brandStatement: identity.name + " (@daylerjeff) · Desarrollador de software y arquitectura frontend.",
     philosophyQuote: "Antes de hacer, hay que entender.",
     backToTop: "Volver al inicio",
     github: "GitHub",

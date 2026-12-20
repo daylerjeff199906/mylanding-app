@@ -1,3 +1,4 @@
+import { professionalIdentity as identity } from "../data/identity";
 import type { I18nDictionary, I18nProjectItem } from "@platform/types";
 
 const enProjects: I18nProjectItem[] = [
@@ -143,13 +144,13 @@ const enProjects: I18nProjectItem[] = [
 export const enDictionary: I18nDictionary = {
   locale: "en",
   site: {
-    brandName: "JOSE JEFFERSON SANTOS",
-    fullName: "Jose Jefferson Santos Panaifo",
+    brandName: identity.brandName,
+    fullName: identity.name,
     monogram: "JS",
-    tagline: "Software Engineer · Frontend Architect & Digital Products",
-    defaultTitle: "JOSE JEFFERSON SANTOS // Software Engineer & Frontend Architect (@daylerjeff)",
+    tagline: "Software Developer · Frontend Architecture · Digital Products",
+    defaultTitle: "José Santos Panaifo | Software Developer in Peru",
     defaultDescription:
-      "Official platform of Jose Jefferson Santos Panaifo (@daylerjeff). Systems Engineer specializing in frontend architecture, systems design, and high-impact institutional and scientific digital products."
+      "Software developer in Iquitos, Peru. Explore my web applications, frontend architecture and digital products, and contact me for projects in Peru or remotely."
   },
   nav: {
     projects: "Projects",
@@ -163,6 +164,8 @@ export const enDictionary: I18nDictionary = {
   },
   hero: {
     eyebrow: "Product · Technology · Experience",
+    eyebrowName: identity.brandName,
+    eyebrowRole: "Software developer in Iquitos, Peru",
     headline: "What if simplicity brought us closer to what we need?",
     headlineLead: "What if simplicity",
     headlineAccent: "brought us closer to what we need?",
@@ -205,14 +208,14 @@ export const enDictionary: I18nDictionary = {
   areas: {
     sectionTag: "Profile",
     titlePrefix: "I am",
-    titleName: "JOSÉ JEFFERSON SANTOS",
-    statementLead: "Bachelor of **Systems and Computer Engineering**. I build software focused on **understanding processes, spotting improvements, and turning ideas into simple, useful, and sustainable digital products.**",
+    titleName: identity.brandName,
+    statementLead: "Bachelor of **Systems and Computer Engineering** from UNAP. Based in Iquitos, Loreto, I build software focused on **understanding processes, spotting improvements, and turning ideas into simple, useful, and sustainable digital products.**",
     dedicationTitle: "What I do",
     dedicationText: "Software development, user experience (UX), frontend architecture, feature implementation, and process optimization.",
     areasTitle: "Areas of involvement",
     areasList: "Education · Healthcare · Data · Institutional management · Digital products · Environmental impact",
     statementImpact: "I am especially interested in building technology that not only works, but solves better, reduces friction, and generates a positive impact on people and their surroundings.",
-    imageAlt: "José Jefferson Santos - Editorial portrait"
+    imageAlt: identity.name + " — Editorial portrait"
   },
   projects: {
     sectionTag: "Selected Works",
@@ -452,16 +455,16 @@ export const enDictionary: I18nDictionary = {
     headingLine1: "Let's work",
     headingLine2: "together",
     ctaButton: "Get in touch",
-    email: "daylersan@gmail.com",
-    phone: "+51966870897",
-    phoneDisplay: "+51 966 870 897",
-    location: "Lima, Peru",
-    timeZone: "17:48 COT (UTC-5)",
-    availability: "Available for select projects and product architecture consulting",
+    email: identity.email,
+    phone: identity.phone,
+    phoneDisplay: identity.phoneDisplay,
+    location: identity.location.en,
+    timeZone: identity.timeZoneLabel,
+    availability: "Available for software projects in Peru and remotely",
     arrowLabel: "Get in touch"
   },
   footer: {
-    brandStatement: "JOSE JEFFERSON SANTOS // Jose Jefferson Santos Panaifo (@daylerjeff) · Software Engineer & Frontend Architect.",
+    brandStatement: identity.name + " (@daylerjeff) · Software Developer & Frontend Architect.",
     philosophyQuote: "Before building, you must understand.",
     backToTop: "Back to top",
     github: "GitHub",

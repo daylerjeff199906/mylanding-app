@@ -1,4 +1,5 @@
 ---
+import { professionalIdentity as identity } from "@platform/content";
 import type { I18nAreas } from "@platform/types";
 import { ArrowUpRight } from "lucide-astro";
 
@@ -9,7 +10,7 @@ interface Props {
 const { data } = Astro.props;
 
 const titlePrefix = data.titlePrefix || "Soy";
-const titleName = data.titleName || "JOSÉ JEFFERSON SANTOS";
+const titleName = data.titleName || identity.brandName;
 const statementLead = data.statementLead || (data.lead ?? "");
 const dedicationTitle = data.dedicationTitle || "A lo que me dedico";
 const dedicationText = data.dedicationText || "Desarrollo de software, experiencia de usuario (UX), arquitectura frontend, implementación de funcionalidades y optimización de procesos.";
@@ -17,7 +18,7 @@ const areasTitle = data.areasTitle || "Áreas en las que participo";
 const areasList = data.areasList || "Educación · Salud · Datos · Gestión institucional · Productos digitales · Impacto ambiental";
 const statementImpact = data.statementImpact || "";
 const imageSrc = data.imageSrc || "/images/me.png";
-const imageAlt = data.imageAlt || "José Jefferson Santos";
+const imageAlt = data.imageAlt || identity.name;
 const bgCircleSrc = "/images/circulo_verde_39FF14.svg";
 
 // Helper para renderizar texto con markdown **negrita**
@@ -28,19 +29,19 @@ const renderFormatted = (text: string) => {
 const socialLinks = [
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/josé-jefferson-santos-panaifo-3668a7246",
+    url: identity.profiles.linkedin,
     handle: "in/josé-jefferson-santos",
     icon: "linkedin"
   },
   {
     name: "Facebook",
-    url: "https://www.facebook.com/profile.php?id=61578866186269",
+    url: identity.profiles.facebook,
     handle: "fb/jeff.santos",
     icon: "facebook"
   },
   {
     name: "TikTok",
-    url: "https://www.tiktok.com/@daylerjeff",
+    url: identity.profiles.tiktok,
     handle: "@daylerjeff",
     icon: "tiktok"
   }

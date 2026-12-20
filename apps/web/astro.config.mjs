@@ -5,7 +5,8 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://josesantos.site',
+  site: 'https://www.josesantos.site',
+  trailingSlash: 'never',
   integrations: [
     tailwind({
       applyBaseStyles: false,

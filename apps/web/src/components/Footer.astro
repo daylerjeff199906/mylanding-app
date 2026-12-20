@@ -1,4 +1,5 @@
 ---
+import { professionalIdentity as identity } from "@platform/content";
 import type { I18nFooter, I18nSiteInfo } from "@platform/types";
 import MonogramJS from "./ui/MonogramJS.astro";
 import { ArrowUp, ArrowUpRight, ArrowRight } from "lucide-astro";
@@ -29,11 +30,11 @@ const contactUrl = isEn ? "/en/contact" : "/contacto";
       </div>
 
       <div class="flex flex-wrap gap-8 text-xs font-mono font-medium text-muted">
-        <a href="#hero" class="editorial-link inline-flex items-center gap-1.5">
+        <a href="#main-content" class="editorial-link inline-flex items-center gap-1.5">
           <span>{data.backToTop}</span>
           <ArrowUp class="w-3.5 h-3.5" />
         </a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="editorial-link inline-flex items-center gap-1.5">
+        <a href={identity.profiles.github} target="_blank" rel="noopener noreferrer" class="editorial-link inline-flex items-center gap-1.5">
           <span>{data.github}</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
         </a>
