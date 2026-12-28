@@ -1,0 +1,46 @@
+---
+import { getDictionary, getEditorialEntries, getEditorialPath } from "@platform/content";
+import type { EditorialKind } from "@platform/content";
+import type { SupportedLocale } from "@platform/types";
+import { ArrowLeft, ArrowUpRight } from "lucide-astro";
+import Layout from "../layouts/Layout.astro";
+
+interface Props { locale: SupportedLocale; kind: EditorialKind; slug: string; }
+const { locale, kind, slug } = Astro.props;
+const en = locale === "en";
+const entry = getEditorialEntries(locale, kind).find((item) => item.slug === slug);
+if (!entry) throw new Error("Unknown editorial entry: " + slug);
+const back = getEditorialPath(kind, "", locale);
+const services = en ? "/en/services" : "/servicios";
+const articles = en ? "/en/articles" : "/articulos";
+const archiveLabel = kind === "professional" ? (en ? "Professional experience" : "Experiencia profesional")
+  : kind === "initiative" ? (en ? "Initiatives" : "Iniciativas") : (en ? "Articles" : "Artículos");
+---
+<Layout dict={getDictionary(locale)} title={entry.title + " | José Santos Panaifo"} description={entry.summary}>
+  <article class="pt-32 pb-24 container-editorial">
+    <a href={back} class="inline-flex items-center gap-2 text-xs font-mono font-medium text-muted hover:text-ink dark:hover:text-white"><ArrowLeft class="w-4 h-4" /> {archiveLabel}</a>
+    <header class="max-w-5xl space-y-6 pt-10 pb-14 border-b border-border dark:border-white/10">
+      <p class="text-xs font-mono text-muted uppercase tracking-wider">{entry.category}</p>
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-display uppercase tracking-tight text-ink dark:text-white leading-[0.95] break-words">{entry.title}</h1>
+      <p class="text-lg sm:text-xl font-sans text-muted max-w-3xl leading-relaxed">{entry.summary}</p>
+      {entry.status && <span class="inline-block text-xs font-mono px-2 py-1 border border-border dark:border-white/10 rounded-sm text-muted">{entry.status}</span>}
+      {entry.role && <p class="text-sm text-ink dark:text-white font-medium">{en ? "Contribution" : "Participación"}: {entry.role}</p>}
+      {kind === "article" && <p class="text-xs font-mono text-muted">{en ? "By" : "Por"} <a href={en ? "/en" : "/"} class="underline">José Santos Panaifo</a></p>}
+      <div class="flex flex-wrap gap-2">{entry.tags.map((tag) => <span class="px-2 py-1 text-xs font-mono rounded-sm border border-border dark:border-white/10 text-muted">{tag}</span>)}</div>
+    </header>
+    <div class="reading-width mx-auto space-y-12 pt-14">
+      {entry.sections.map((section) => <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-sans font-medium tracking-tight text-ink dark:text-white">{section.heading}</h2>
+        <p class="text-base sm:text-lg text-ink/85 dark:text-white/85 leading-relaxed">{section.body}</p>
+      </section>)}
+      {entry.links?.length && <section class="border-t border-border dark:border-white/10 pt-8 space-y-4">
+        <h2 class="text-2xl font-sans font-medium">{en ? "Public references" : "Referencias públicas"}</h2>
+        <ul class="space-y-3">{entry.links.map((link) => <li><a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 underline underline-offset-4 text-sm">{link.label}<ArrowUpRight class="w-4 h-4" /></a></li>)}</ul>
+      </section>}
+      <div class="flex flex-wrap gap-5 border-t border-border dark:border-white/10 pt-10">
+        <a href={services} class="btn-primary no-underline">{en ? "Software services" : "Servicios de software"}</a>
+        <a href={kind === "article" ? back : articles} class="inline-flex items-center gap-1 text-sm underline underline-offset-4">{en ? "Read technical articles" : "Leer artículos técnicos"} <ArrowUpRight class="w-4 h-4" /></a>
+      </div>
+    </div>
+  </article>
+</Layout>

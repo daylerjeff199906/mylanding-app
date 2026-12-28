@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { data } = Astro.props;
+const en = Astro.url.pathname.startsWith("/en");
 
 // Formatear el eyebrow con separadores destacados en verde fluorescente
 const eyebrowParts = data.eyebrow
@@ -65,6 +66,11 @@ const eyebrowParts = data.eyebrow
           {data.description}
         </p>
       )}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <a href={en ? "/en/services" : "/servicios"} class="btn-primary no-underline">{en ? "Explore services" : "Conocer mis servicios"}</a>
+      <a href={en ? "/en/work" : "/proyectos"} class="text-sm underline underline-offset-4">{en ? "See professional experience" : "Ver experiencia profesional"}</a>
     </div>
 
     <!-- Observaciones concretas sin card ni contenedor (texto abierto y sutil separación) -->

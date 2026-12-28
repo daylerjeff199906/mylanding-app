@@ -1,145 +1,8 @@
 import { professionalIdentity as identity } from "../data/identity";
-import type { I18nDictionary, I18nProjectItem } from "@platform/types";
+import type { I18nDictionary } from "@platform/types";
+import { getProfessionalProjects } from "../data/editorial";
 
-const enProjects: I18nProjectItem[] = [
-  {
-    id: "medmind",
-    number: "01",
-    title: "MedMind",
-    tagline: "Healthcare / Medical Education",
-    discipline: "Interaction & Development",
-    category: "Healthcare & Data",
-    year: "2026",
-    client: "Healthcare Sector / Medical Education",
-    description:
-      "Training and exam preparation platform for physicians that transforms traditional study into an active, personalized learning experience. Integrates smart practice, simulations, learning paths, and progress tracking.",
-    role: ["Product Design", "Interaction", "Development"],
-    tags: ["TypeScript", "UX/UI", "Motion", "Product Design"],
-    link: "https://medmind.com.pe/",
-    image: {
-      src: "/images/project-medmind.svg",
-      alt: "MedMind - Training and exam preparation platform for physicians"
-    },
-    featured: true
-  },
-  {
-    id: "sigae",
-    number: "02",
-    title: "SIGAE",
-    tagline: "Education / Academic Management",
-    discipline: "Product & Development",
-    category: "Education & Management",
-    year: "2026",
-    client: "Education Sector / Academic Management",
-    description:
-      "Academic management system for faculty and students that centralizes courses, content, syllabi, and grade records within a clear, accessible institutional experience.",
-    role: ["Product", "Development", "UX/UI"],
-    tags: ["JavaScript", "APIs", "SQL", "UX/UI"],
-    image: {
-      src: "/images/project-sigae.svg",
-      alt: "SIGAE - Institutional academic management system"
-    },
-    featured: true
-  },
-  {
-    id: "sala-situacional-geresa",
-    number: "03",
-    title: "Sala Situacional GERESA",
-    tagline: "Public Health / Data Analytics",
-    discipline: "Data & Development",
-    category: "Healthcare & Data",
-    year: "2026",
-    client: "Public Health Sector / Data",
-    description:
-      "Platform engineered to transform epidemiological data from disparate sources into actionable intelligence for surveillance and decision-making. Integrates indicators, interactive maps, and visualizations for diseases such as dengue, malaria, ARI, and ADD.",
-    role: ["Data Visualization", "Fullstack Development", "GeoJSON"],
-    tags: ["Python", "APIs", "Data Visualization", "GeoJSON"],
-    image: {
-      src: "/images/project-cortex.svg",
-      alt: "Sala Situacional GERESA - Epidemiological surveillance and data analytics"
-    },
-    featured: true
-  },
-  {
-    id: "fonoteca-iiap",
-    number: "04",
-    title: "Fonoteca IIAP",
-    tagline: "Biodiversity / Bioacoustics",
-    discipline: "Architecture & Development",
-    category: "Biodiversity & Science",
-    year: "2025—2026",
-    client: "Biodiversity / Bioacoustics",
-    description:
-      "Digital acoustic library built to systematize, manage, and explore audio recordings of Amazonian wildlife. Integrates species taxonomy, geographic locations, metadata, audio playback, waveforms, and spectrograms in a specialized scientific platform.",
-    role: ["Architecture", "Development", "Audio Engine"],
-    tags: ["Astro", "React", "NestJS", "PostgreSQL", "MinIO"],
-    link: "https://fonoteca.iiap.gob.pe/",
-    image: {
-      src: "/images/project-cortex.svg",
-      alt: "Fonoteca IIAP - Digital acoustic library of Amazonian wildlife"
-    },
-    featured: true
-  },
-  {
-    id: "anfibios-reptiles-iiap",
-    number: "05",
-    title: "Anfibios y Reptiles IIAP",
-    tagline: "Biodiversity / Research",
-    discipline: "Frontend & UX/UI",
-    category: "Biodiversity & Science",
-    year: "2025—2026",
-    client: "Biodiversity / Research",
-    description:
-      "Digital platform dedicated to the dissemination and exploration of scientific data on Amazonian amphibian and reptile species. Developed and refined user interfaces focused on making scientific knowledge clear and accessible.",
-    role: ["Frontend Development", "UX/UI Design"],
-    tags: ["React", "Next.js", "TypeScript", "Figma"],
-    link: "https://vertebrados.iiap.gob.pe/",
-    image: {
-      src: "/images/project-medmind.svg",
-      alt: "Anfibios y Reptiles IIAP - Scientific catalog of Amazonian species"
-    },
-    featured: false
-  },
-  {
-    id: "portal-web-iiap",
-    number: "06",
-    title: "Portal Web IIAP",
-    tagline: "Institutional / Amazonian Science",
-    discipline: "Frontend Development",
-    category: "Biodiversity & Science",
-    year: "2025—2026",
-    client: "Institutional / Amazonian Science",
-    description:
-      "Modernization and continuous maintenance of the institutional portal for the Research Institute of the Peruvian Amazon (IIAP), working on UI components, content architecture, and responsive layouts to improve access to scientific knowledge.",
-    role: ["Frontend Development", "Web Modernization"],
-    tags: ["React", "Next.js", "TypeScript", "Figma"],
-    image: {
-      src: "/images/project-sigae.svg",
-      alt: "Portal Web IIAP - Institutional scientific research portal"
-    },
-    featured: false
-  },
-  {
-    id: "admision-postgrado-unap",
-    number: "07",
-    title: "Admisión Postgrado UNAP",
-    tagline: "Education / Institutional Management",
-    discipline: "Software Development",
-    category: "Education & Management",
-    year: "2024—2026",
-    client: "Education Sector / Institutional Management",
-    description:
-      "Digital platform to manage and streamline the graduate school admission process at Universidad Nacional de la Amazonía Peruana, centralizing applicant records, verification, and admission pipelines.",
-    role: ["Software Development", "Database Architecture", "UX/UI"],
-    tags: ["JavaScript", "PHP", "SQL", "UX/UI"],
-    link: "https://admision.postgradounap.edu.pe/",
-    image: {
-      src: "/images/project-sigae.svg",
-      alt: "Admisión Postgrado UNAP - Institutional admission and application platform"
-    },
-    featured: false
-  }
-];
+const enProjects = getProfessionalProjects("en");
 
 export const enDictionary: I18nDictionary = {
   locale: "en",
@@ -148,7 +11,7 @@ export const enDictionary: I18nDictionary = {
     fullName: identity.name,
     monogram: "JS",
     tagline: "Software Developer · Frontend Architecture · Digital Products",
-    defaultTitle: "José Santos Panaifo | Software Developer in Peru",
+    defaultTitle: "José Santos Panaifo | Software Developer in Iquitos, Peru",
     defaultDescription:
       "Software developer in Iquitos, Peru. Explore my web applications, frontend architecture and digital products, and contact me for projects in Peru or remotely."
   },
@@ -166,10 +29,10 @@ export const enDictionary: I18nDictionary = {
     eyebrow: "Product · Technology · Experience",
     eyebrowName: identity.brandName,
     eyebrowRole: "Software developer in Iquitos, Peru",
-    headline: "What if simplicity brought us closer to what we need?",
+    headline: "Software development in Iquitos, Peru",
     headlineLead: "What if simplicity",
     headlineAccent: "brought us closer to what we need?",
-    subheading: "Sometimes, a small improvement can change far more than it seems.",
+    subheading: "What if simplicity brought us closer to what we need?",
     description: "It can mean understanding something faster, completing a process without frustration, or finding the right information at the right moment.",
     observations: [
       "Fewer unnecessary steps.",
@@ -219,8 +82,8 @@ export const enDictionary: I18nDictionary = {
   },
   projects: {
     sectionTag: "Selected Works",
-    lead: "Selected Works & Real-world Projects",
-    subtitle: "Real initiatives where deep problem understanding guided architecture and user experience.",
+    lead: "Professional experience",
+    subtitle: "Scientific collections, institutional development and educational technology.",
     roleLabel: "Discipline",
     ctaCase: "Explore case",
     ctaViewMore: "View all projects",

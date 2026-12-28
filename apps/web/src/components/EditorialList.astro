@@ -1,0 +1,56 @@
+---
+import { getDictionary, getEditorialEntries, getEditorialPath } from "@platform/content";
+import type { EditorialKind } from "@platform/content";
+import type { SupportedLocale } from "@platform/types";
+import { ArrowLeft, ArrowUpRight } from "lucide-astro";
+import Layout from "../layouts/Layout.astro";
+
+interface Props { locale: SupportedLocale; kind: EditorialKind; }
+const { locale, kind } = Astro.props;
+const en = locale === "en";
+const dict = getDictionary(locale);
+const entries = getEditorialEntries(locale, kind);
+const labels = {
+  professional: { es: ["Experiencia profesional", "Soluciones digitales para investigación, gestión institucional y educación médica."], en: ["Professional experience", "Digital solutions for research, institutional workflows and medical education."] },
+  initiative: { es: ["Iniciativas y productos", "Ideas propias y colaborativas que estoy explorando y construyendo desde la Amazonía."], en: ["Initiatives and products", "Independent and collaborative ideas I am exploring and building from the Amazon."] },
+  article: { es: ["Artículos técnicos", "Reflexiones y guías sobre desarrollo de software, arquitectura, producto y experiencia de usuario."], en: ["Technical articles", "Notes and guides on software development, architecture, products and user experience."] },
+};
+const [title, description] = labels[kind][locale];
+const home = en ? "/en" : "/";
+---
+<Layout dict={dict} title={title + " | José Santos Panaifo"} description={description}>
+  <div class="pt-32 pb-24 container-editorial">
+    <a href={home} class="inline-flex items-center gap-2 text-xs font-mono font-medium text-muted hover:text-ink dark:hover:text-white"><ArrowLeft class="w-4 h-4" /> {en ? "Back to home" : "Volver al inicio"}</a>
+    <header class="max-w-4xl space-y-6 pt-10 pb-14 border-b border-border dark:border-white/10">
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-display uppercase tracking-tight text-ink dark:text-white leading-[0.92]">{title}</h1>
+      <p class="text-base sm:text-lg font-sans text-muted max-w-2xl leading-relaxed">{description}</p>
+    </header>
+    <section class="divide-y divide-border dark:divide-white/10">
+      {entries.map((entry) => (
+        <article id={entry.slug} class="group py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
+          <div class="lg:col-span-5 space-y-3">
+            <p class="text-xs font-mono text-muted uppercase">{entry.category}</p>
+            <h2 class="text-2xl sm:text-4xl font-sans font-medium tracking-tight text-ink dark:text-white">
+              <a href={getEditorialPath(kind, entry.slug, locale)} class="hover:text-muted transition-colors">{entry.title}</a>
+            </h2>
+            {entry.status && <span class="inline-block text-xs font-mono px-2 py-1 border border-border dark:border-white/10 rounded-sm text-muted">{entry.status}</span>}
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <p class="text-sm text-muted leading-relaxed">{entry.summary}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {entry.tags.map((tag) => <span class="px-2 py-0.5 text-[10px] font-mono rounded-sm bg-surface dark:bg-white/5 text-muted border border-border dark:border-white/10">{tag}</span>)}
+            </div>
+          </div>
+          <div class="lg:col-span-2 lg:text-right">
+            <a href={getEditorialPath(kind, entry.slug, locale)} class="inline-flex items-center gap-1.5 text-xs font-mono text-ink dark:text-white font-medium hover:underline">
+              {kind === "professional" ? (en ? "Read case" : "Ver caso") : (en ? "Read more" : "Leer más")} <ArrowUpRight class="w-4 h-4" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </section>
+    <div class="pt-10 border-t border-border dark:border-white/10">
+      <a href={en ? "/en/services" : "/servicios"} class="text-sm font-medium text-ink dark:text-white underline underline-offset-4">{en ? "Explore software services" : "Conocer mis servicios de software"}</a>
+    </div>
+  </div>
+</Layout>

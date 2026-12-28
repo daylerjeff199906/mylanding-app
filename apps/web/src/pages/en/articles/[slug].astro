@@ -1,0 +1,9 @@
+---
+import { getEditorialEntries } from "@platform/content";
+import EditorialDetail from "../../../components/EditorialDetail.astro";
+export function getStaticPaths() {
+  return getEditorialEntries("en", "article").map((entry) => ({ params: { slug: entry.slug } }));
+}
+const { slug } = Astro.params;
+---
+<EditorialDetail locale="en" kind="article" slug={slug!} />
