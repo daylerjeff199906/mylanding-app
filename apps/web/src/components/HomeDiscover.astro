@@ -1,0 +1,49 @@
+---
+import { getEditorialEntries, getEditorialPath, servicesCopy } from "@platform/content";
+import type { SupportedLocale } from "@platform/types";
+import { ArrowUpRight } from "lucide-astro";
+interface Props { locale: SupportedLocale; }
+const { locale } = Astro.props;
+const en = locale === "en";
+const entries = getEditorialEntries(locale, "initiative");
+const articles = getEditorialEntries(locale, "article").slice(0, 3);
+const copy = servicesCopy[locale];
+---
+<section class="container-editorial py-20 sm:py-28 border-t border-border dark:border-white/10">
+  <div class="grid lg:grid-cols-2 gap-8 lg:gap-20 items-start">
+    <div class="space-y-5">
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-display uppercase tracking-tight">{en ? "Software services" : "Servicios de software"}</h2>
+      <p class="text-muted leading-relaxed max-w-xl">{copy.intro}</p>
+      <a href={en ? "/en/services" : "/servicios"} class="btn-primary">{en ? "Explore services" : "Conocer mis servicios"} <ArrowUpRight class="w-4 h-4" /></a>
+    </div>
+    <ul class="divide-y divide-border dark:divide-white/10 border-y border-border dark:border-white/10">
+      {copy.services.map((service) => <li class="py-4"><a href={(en ? "/en/services" : "/servicios") + "#" + service.id} class="flex items-center justify-between gap-3 text-ink dark:text-white text-sm sm:text-base hover:text-muted">{service.title}<ArrowUpRight class="w-4 h-4 shrink-0" /></a></li>)}
+    </ul>
+  </div>
+</section>
+<section id="iniciativas" class="container-editorial py-20 sm:py-28 border-t border-border dark:border-white/10 space-y-10">
+  <div class="space-y-4 max-w-3xl">
+    <h2 class="text-4xl sm:text-5xl md:text-6xl font-display uppercase tracking-tight">{en ? "Initiatives and products" : "Iniciativas y productos"}</h2>
+    <p class="text-muted leading-relaxed">{en ? "Independent and collaborative ideas that I am exploring and building from the Amazon." : "Ideas propias y colaborativas que exploro y construyo desde la Amazonía."}</p>
+  </div>
+  <div class="divide-y divide-border dark:divide-white/10 border-y border-border dark:border-white/10">
+    {entries.map((entry) => <a href={getEditorialPath("initiative", entry.slug, locale)} class="group grid sm:grid-cols-2 gap-3 py-7 items-center hover:text-muted">
+      <div class="space-y-2"><h3 class="text-2xl sm:text-3xl font-medium tracking-tight">{entry.title}</h3><span class="text-xs font-mono text-muted">{entry.status}</span></div>
+      <p class="text-sm text-muted leading-relaxed">{entry.summary}</p>
+    </a>)}
+  </div>
+  <a href={getEditorialPath("initiative", "", locale)} class="text-sm underline underline-offset-4">{en ? "All initiatives" : "Todas las iniciativas"}</a>
+</section>
+<section class="container-editorial py-20 sm:py-28 border-t border-border dark:border-white/10 space-y-10">
+  <div class="space-y-4">
+    <h2 class="text-4xl sm:text-5xl md:text-6xl font-display uppercase tracking-tight">{en ? "Technical articles" : "Artículos técnicos"}</h2>
+    <p class="max-w-2xl text-muted">{en ? "Ideas and practical guides about software and product development." : "Ideas y guías prácticas sobre software y desarrollo de productos."}</p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6">
+    {articles.map((entry) => <a href={getEditorialPath("article", entry.slug, locale)} class="space-y-3 border-t border-border dark:border-white/10 pt-6 hover:text-muted">
+      <p class="font-mono text-xs text-muted">{entry.category}</p><h3 class="text-xl sm:text-2xl font-medium tracking-tight">{entry.title}</h3><p class="text-sm text-muted">{entry.summary}</p>
+      <span class="inline-flex gap-2 text-xs font-mono underline">{en ? "Read article" : "Leer artículo"}<ArrowUpRight class="w-3.5 h-3.5" /></span>
+    </a>)}
+  </div>
+  <a href={getEditorialPath("article", "", locale)} class="text-sm underline underline-offset-4">{en ? "All articles" : "Todos los artículos"}</a>
+</section>

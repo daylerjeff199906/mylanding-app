@@ -49,7 +49,7 @@ const totalCount = data.allProjects ? data.allProjects.length : (data.items ? da
 
           return (
             <a
-              href={`${worksHref}#${project.id}`}
+              href={`${worksHref}/${project.id}`}
               class="group block relative py-10 sm:py-14 md:py-16 border-t border-border dark:border-white/10 transition-all duration-300 no-underline cursor-pointer"
             >
               <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-3 sm:gap-6">

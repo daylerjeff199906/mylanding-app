@@ -1,14 +1,29 @@
-import { professionalIdentity as identity } from "@platform/content";
+import { professionalIdentity as identity, editorialEntries, getEditorialEntries, getEditorialPath, servicesCopy } from "@platform/content";
+import type { EditorialKind } from "@platform/content";
 import type { SupportedLocale } from "@platform/types";
 
-type PageRoute = { key: "home" | "projects" | "contact" | "manifesto"; es: string; en?: string; schemaType: string; ogType: string };
+type PageRoute = {
+  key: "home" | "projects" | "contact" | "manifesto" | "services" | "initiatives" | "articles" | "detail";
+  es: string; en?: string; schemaType: string; ogType: string;
+  labels?: { es: string; en: string }; kind?: EditorialKind;
+};
 
-// Single registry of indexable pages and their actual language equivalents.
+// Canonical routes are generated from the same bilingual content as the static pages.
 export const pageRoutes: readonly PageRoute[] = [
   { key: "home", es: "/", en: "/en", schemaType: "ProfilePage", ogType: "profile" },
-  { key: "projects", es: "/proyectos", en: "/en/work", schemaType: "CollectionPage", ogType: "website" },
+  { key: "projects", es: "/proyectos", en: "/en/work", schemaType: "CollectionPage", ogType: "website", kind: "professional" },
+  { key: "services", es: "/servicios", en: "/en/services", schemaType: "WebPage", ogType: "website" },
+  { key: "initiatives", es: "/iniciativas", en: "/en/initiatives", schemaType: "CollectionPage", ogType: "website", kind: "initiative" },
+  { key: "articles", es: "/articulos", en: "/en/articles", schemaType: "CollectionPage", ogType: "website", kind: "article" },
   { key: "contact", es: "/contacto", en: "/en/contact", schemaType: "ContactPage", ogType: "website" },
-  { key: "manifesto", es: "/manifiesto", schemaType: "WebPage", ogType: "article" }
+  { key: "manifesto", es: "/manifiesto", schemaType: "WebPage", ogType: "article" },
+  ...editorialEntries.map((entry): PageRoute => ({
+    key: "detail",
+    es: getEditorialPath(entry.kind, entry.es.slug, "es"),
+    en: getEditorialPath(entry.kind, entry.en.slug, "en"),
+    schemaType: "WebPage", ogType: "article", kind: entry.kind,
+    labels: { es: entry.es.title, en: entry.en.title },
+  })),
 ];
 
 export const legacyRoutes: Record<string, string> = {
@@ -112,29 +127,56 @@ export function getStructuredData({ pathname, locale, title, description }: Sche
 
   if (route && route.key !== "home") {
     const pageNames: Record<string, string> = {
-      projects: en ? "Projects" : "Proyectos",
+      projects: en ? "Professional experience" : "Experiencia profesional",
+      services: en ? "Services" : "Servicios",
+      initiatives: en ? "Initiatives" : "Iniciativas",
+      articles: en ? "Articles" : "Artículos",
       contact: en ? "Contact" : "Contacto",
       manifesto: "Manifiesto"
     };
-    schema.push({
-      "@type": "BreadcrumbList",
-      "@id": `${canonical}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: en ? "Home" : "Inicio", item: absoluteUrl(en ? "/en" : "/") },
-        { "@type": "ListItem", position: 2, name: pageNames[route.key], item: canonical }
-      ]
-    });
+    const breadcrumbItems = [
+      { "@type": "ListItem", position: 1, name: en ? "Home" : "Inicio", item: absoluteUrl(en ? "/en" : "/") }
+    ];
+    if (route.key === "detail" && route.kind) {
+      const archiveKey = route.kind === "professional" ? "projects" : route.kind === "initiative" ? "initiatives" : "articles";
+      breadcrumbItems.push({ "@type": "ListItem", position: 2, name: pageNames[archiveKey], item: absoluteUrl(getEditorialPath(route.kind, "", locale)) });
+    }
+    breadcrumbItems.push({ "@type": "ListItem", position: breadcrumbItems.length + 1, name: route.labels?.[locale] ?? pageNames[route.key] ?? title, item: canonical });
+    schema.push({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: breadcrumbItems });
   }
-  if (route?.key === "manifesto") {
+  if (route?.key === "manifesto" || route?.key === "detail") {
     schema.push({
       "@type": "Article",
       "@id": `${canonical}#article`,
-      headline: "Antes de hacer, hay que entender.",
+      headline: route.labels?.[locale] ?? "Antes de hacer, hay que entender.",
       description,
       author: { "@id": personId },
       publisher: { "@id": personId },
       mainEntityOfPage: { "@id": pageId },
       inLanguage: locale
+    });
+  }
+  if (route?.key === "services") {
+    for (const service of servicesCopy[locale].services) {
+      schema.push({
+        "@type": "Service", "@id": canonical + "#" + service.id,
+        name: service.title, description: service.description,
+        serviceType: service.title, provider: { "@id": personId },
+        areaServed: [
+          { "@type": "City", name: "Iquitos", containedInPlace: { "@type": "AdministrativeArea", name: "Loreto" } },
+          { "@type": "Country", name: "Perú" }
+        ],
+        url: canonical + "#" + service.id
+      });
+    }
+  }
+  if (route?.schemaType === "CollectionPage" && route.kind) {
+    schema.push({
+      "@type": "ItemList", "@id": canonical + "#items",
+      itemListElement: getEditorialEntries(locale, route.kind).map((entry, index) => ({
+        "@type": "ListItem", position: index + 1, name: entry.title,
+        url: absoluteUrl(getEditorialPath(entry.kind, entry.slug, locale))
+      }))
     });
   }
 

@@ -9,7 +9,7 @@ export const esDictionary: I18nDictionary = {
     fullName: identity.name,
     monogram: "JS",
     tagline: "Desarrollador de software · Arquitectura frontend · Productos digitales",
-    defaultTitle: "José Santos Panaifo | Desarrollador de software en Perú",
+    defaultTitle: "José Santos Panaifo | Desarrollador de software en Iquitos, Perú",
     defaultDescription:
       "Desarrollador de software en Iquitos, Perú. Conoce mis aplicaciones web, proyectos de arquitectura frontend y productos digitales. Atención nacional y remota."
   },
@@ -27,10 +27,10 @@ export const esDictionary: I18nDictionary = {
     eyebrow: "Producto · Tecnología · Experiencia",
     eyebrowName: identity.brandName,
     eyebrowRole: "Desarrollador de software en Iquitos, Perú",
-    headline: "¿Y si lo simple nos acercara a lo que necesitamos?",
+    headline: "Desarrollo de software en Iquitos, Perú",
     headlineLead: "¿Y si lo simple",
     headlineAccent: "nos acercara a lo que necesitamos?",
-    subheading: "A veces, una pequeña mejora puede cambiar mucho más de lo que parece.",
+    subheading: "¿Y si lo simple nos acercara a lo que necesitamos?",
     description: "Puede significar entender algo más rápido, completar un proceso sin frustración o encontrar la información correcta en el momento adecuado.",
     observations: [
       "Menos pasos innecesarios.",
@@ -80,8 +80,8 @@ export const esDictionary: I18nDictionary = {
   },
   projects: {
     sectionTag: "Trabajos recientes",
-    lead: "Trabajos & Proyectos Seleccionados",
-    subtitle: "Iniciativas reales donde la comprensión del problema guió la arquitectura y la experiencia de usuario.",
+    lead: "Experiencia profesional",
+    subtitle: "Colecciones científicas, desarrollo institucional y tecnología educativa.",
     roleLabel: "Disciplina",
     ctaCase: "Explorar caso",
     ctaViewMore: "Ver todos los proyectos",

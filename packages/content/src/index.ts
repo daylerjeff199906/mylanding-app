@@ -29,3 +29,6 @@ export * from "./data/now";
 export { esDictionary, enDictionary };
 
 export { professionalIdentity } from "./data/identity";
+
+export * from "./data/editorial";
+export * from "./data/services";
