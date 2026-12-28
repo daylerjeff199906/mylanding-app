@@ -4,6 +4,7 @@ export type EditorialKind = "professional" | "initiative" | "article";
 export interface EditorialCopy {
   slug: string;
   title: string;
+  seoTitle?: string;
   category: string;
   summary: string;
   status?: string;
@@ -119,7 +120,7 @@ export const editorialEntries: EditorialEntry[] = [
   {
     id: "mentu", kind: "initiative", tags: ["EdTech", "UX/UI", "Product Design"],
     es: {
-      slug: "mentu", title: "Mentu", category: "Educación · Producto digital", status: "En desarrollo",
+      slug: "mentu", title: "Mentu", seoTitle: "Mentu: plataforma de preparación académica", category: "Educación · Producto digital", status: "En desarrollo",
       summary: "Iniciativa educativa para facilitar la preparación académica mediante bancos de preguntas, práctica y seguimiento del aprendizaje.",
       sections: [
         { heading: "La necesidad", body: "Quienes se preparan para una evaluación necesitan práctica organizada, recursos claros y una forma de identificar qué temas deben reforzar." },
@@ -128,7 +129,7 @@ export const editorialEntries: EditorialEntry[] = [
       ]
     },
     en: {
-      slug: "mentu", title: "Mentu", category: "Education · Digital product", status: "In development",
+      slug: "mentu", title: "Mentu", seoTitle: "Mentu: academic preparation platform", category: "Education · Digital product", status: "In development",
       summary: "An educational initiative to support academic preparation through question banks, practice and learning progress.",
       sections: [
         { heading: "The need", body: "People preparing for assessments need organized practice, clear resources and a way to identify the topics they should reinforce." },
@@ -140,7 +141,7 @@ export const editorialEntries: EditorialEntry[] = [
   {
     id: "brofit", kind: "initiative", tags: ["Product Design", "FitnessTech", "UX/UI"],
     es: {
-      slug: "brofit", title: "BROFIT", category: "FitnessTech · Membresías", status: "En desarrollo",
+      slug: "brofit", title: "BROFIT", seoTitle: "BROFIT: acceso flexible a gimnasios en Iquitos", category: "FitnessTech · Membresías", status: "En desarrollo",
       summary: "Propuesta de pases y membresías flexibles que conecta usuarios con gimnasios de Iquitos.",
       sections: [
         { heading: "La necesidad", body: "Las personas pueden necesitar entrenar en distintos lugares según sus horarios, ubicación y preferencias. Una membresía tradicional no siempre se adapta a esa variedad." },
@@ -149,7 +150,7 @@ export const editorialEntries: EditorialEntry[] = [
       ]
     },
     en: {
-      slug: "brofit", title: "BROFIT", category: "FitnessTech · Memberships", status: "In development",
+      slug: "brofit", title: "BROFIT", seoTitle: "BROFIT: flexible gym access in Iquitos", category: "FitnessTech · Memberships", status: "In development",
       summary: "A proposal for flexible passes and memberships connecting people with gyms in Iquitos.",
       sections: [
         { heading: "The need", body: "People may need to train in different places according to schedules, location and preferences. Traditional memberships do not always accommodate that variety." },
@@ -161,7 +162,7 @@ export const editorialEntries: EditorialEntry[] = [
   {
     id: "ecoalerta", kind: "initiative", tags: ["CivicTech", "Mapas", "UX/UI"],
     es: {
-      slug: "ecoalerta", title: "EcoAlerta", category: "Innovación social · Medioambiente", status: "Iniciativa colaborativa",
+      slug: "ecoalerta", title: "EcoAlerta", seoTitle: "EcoAlerta: tecnología y participación ambiental", category: "Innovación social · Medioambiente", status: "Iniciativa colaborativa",
       summary: "Proyecto colaborativo que conecta participación ciudadana y tecnología para aportar a la conservación ambiental.",
       sections: [
         { heading: "El reto", body: "Los problemas ambientales que observan los ciudadanos necesitan canales claros para ser documentados y visibilizados. El acceso a internet es una consideración importante en el contexto amazónico." },
@@ -171,7 +172,7 @@ export const editorialEntries: EditorialEntry[] = [
       links: [{ label: "Conocer EcoAlerta", href: "https://ecoalerta.selvastack.org.pe/" }]
     },
     en: {
-      slug: "ecoalerta", title: "EcoAlerta", category: "Social innovation · Environment", status: "Collaborative initiative",
+      slug: "ecoalerta", title: "EcoAlerta", seoTitle: "EcoAlerta: technology and environmental participation", category: "Social innovation · Environment", status: "Collaborative initiative",
       summary: "A collaborative initiative connecting citizen participation with technology to support environmental conservation.",
       sections: [
         { heading: "The challenge", body: "Environmental issues observed by citizens need clear ways to be documented and made visible. Connectivity is an important consideration in the Amazonian context." },

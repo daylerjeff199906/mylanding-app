@@ -12,6 +12,7 @@ interface Props {
   dict?: I18nDictionary;
   title?: string;
   description?: string;
+  frontmatter?: { title?: string; description?: string };
   image?: string;
   showContact?: boolean;
   showFooter?: boolean;
@@ -19,8 +20,9 @@ interface Props {
 
 const {
   dict = getDictionary(DEFAULT_LOCALE),
-  title = dict.site.defaultTitle,
-  description = dict.site.defaultDescription,
+  frontmatter,
+  title = frontmatter?.title ?? dict.site.defaultTitle,
+  description = frontmatter?.description ?? dict.site.defaultDescription,
   image = identity.socialImage,
   showContact = true,
   showFooter = false
