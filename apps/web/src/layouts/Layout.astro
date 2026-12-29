@@ -49,6 +49,7 @@ const schemaJsonLd = getStructuredData({
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#101210" />
     <meta name="generator" content={Astro.generator} />
+    {Astro.url.pathname === "/" && <meta name="msvalidate.01" content="CAAD285EA747A09B43E04FFB92CC20D1" /> }
 
     <!-- Primary SEO Meta Tags -->
     <title>{title}</title>
