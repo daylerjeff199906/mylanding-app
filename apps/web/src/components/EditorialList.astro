@@ -10,9 +10,13 @@ const { locale, kind } = Astro.props;
 const en = locale === "en";
 const dict = getDictionary(locale);
 const entries = getEditorialEntries(locale, kind);
+const groups = kind === "initiative" ? [
+  { title: en ? "Leadership and innovation" : "Liderazgo e innovación", entries: entries.filter((entry) => entry.initiativeGroup === "leadership") },
+  { title: en ? "Independent products" : "Productos propios", entries: entries.filter((entry) => entry.initiativeGroup !== "leadership") },
+] : [{ title: "", entries }];
 const labels = {
   professional: { es: ["Experiencia profesional", "Soluciones digitales para investigación, gestión institucional y educación médica."], en: ["Professional experience", "Digital solutions for research, institutional workflows and medical education."] },
-  initiative: { es: ["Iniciativas y productos", "Ideas propias y colaborativas que estoy explorando y construyendo desde la Amazonía."], en: ["Initiatives and products", "Independent and collaborative ideas I am exploring and building from the Amazon."] },
+  initiative: { es: ["Iniciativas y productos", "Liderazgo, colaboración e iniciativas propias que impulso desde la Amazonía."], en: ["Initiatives and products", "Leadership, collaboration and independent initiatives I advance from the Amazon."] },
   article: { es: ["Artículos técnicos", "Reflexiones y guías sobre desarrollo de software, arquitectura, producto y experiencia de usuario."], en: ["Technical articles", "Notes and guides on software development, architecture, products and user experience."] },
 };
 const [title, description] = labels[kind][locale];
@@ -25,8 +29,10 @@ const home = en ? "/en" : "/";
       <h1 class="text-4xl sm:text-6xl md:text-7xl font-display uppercase tracking-tight text-ink dark:text-white leading-[0.92]">{title}</h1>
       <p class="text-base sm:text-lg font-sans text-muted max-w-2xl leading-relaxed">{description}</p>
     </header>
-    <section class="divide-y divide-border dark:divide-white/10">
-      {entries.map((entry) => (
+    {groups.map((group) => (
+      <section class="divide-y divide-border dark:divide-white/10">
+        {group.title && <h2 class="pt-10 pb-4 text-xs font-mono uppercase tracking-wider text-muted">{group.title}</h2>}
+        {group.entries.map((entry) => (
         <article id={entry.slug} class="group py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
           <div class="lg:col-span-5 space-y-3">
             <p class="text-xs font-mono text-muted uppercase">{entry.category}</p>
@@ -46,6 +52,8 @@ const home = en ? "/en" : "/";
           </div>
           <div class="lg:col-span-5 space-y-3">
             <p class="text-sm text-muted leading-relaxed">{entry.summary}</p>
+            {entry.role && <p class="text-sm font-medium text-ink dark:text-white">{entry.role}</p>}
+            {entry.period && <p class="text-xs font-mono text-muted">{entry.period}</p>}
             <div class="flex flex-wrap gap-1.5">
               {entry.tags.map((tag) => <span class="px-2 py-0.5 text-[10px] font-mono rounded-sm bg-surface dark:bg-white/5 text-muted border border-border dark:border-white/10">{tag}</span>)}
             </div>
@@ -56,8 +64,9 @@ const home = en ? "/en" : "/";
             </a>
           </div>
         </article>
-      ))}
-    </section>
+        ))}
+      </section>
+    ))}
     <div class="pt-10 border-t border-border dark:border-white/10">
       <a href={en ? "/en/services" : "/servicios"} class="text-sm font-medium text-ink dark:text-white underline underline-offset-4">{en ? "Explore software services" : "Conocer mis servicios de software"}</a>
     </div>

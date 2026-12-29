@@ -24,7 +24,10 @@ const archiveLabel = kind === "professional" ? (en ? "Professional experience" :
       <h1 class="text-4xl sm:text-6xl md:text-7xl font-display uppercase tracking-tight text-ink dark:text-white leading-[0.95] break-words">{entry.title}</h1>
       <p class="text-lg sm:text-xl font-sans text-muted max-w-3xl leading-relaxed">{entry.summary}</p>
       {entry.status && <span class="inline-block text-xs font-mono px-2 py-1 border border-border dark:border-white/10 rounded-sm text-muted">{entry.status}</span>}
-      {entry.role && <p class="text-sm text-ink dark:text-white font-medium">{en ? "Contribution" : "Participación"}: {entry.role}</p>}
+      {(entry.role || entry.period) && <div class="space-y-1">
+        {entry.role && <p class="text-sm text-ink dark:text-white font-medium">{en ? "Contribution" : "Participación"}: {entry.role}</p>}
+        {entry.period && <p class="text-xs font-mono text-muted">{entry.period}</p>}
+      </div>}
       {kind === "article" && <p class="text-xs font-mono text-muted">{en ? "By" : "Por"} <a href={en ? "/en" : "/"} class="underline">José Santos Panaifo</a></p>}
       <div class="flex flex-wrap gap-2">{entry.tags.map((tag) => <span class="px-2 py-1 text-xs font-mono rounded-sm border border-border dark:border-white/10 text-muted">{tag}</span>)}</div>
     </header>
@@ -38,6 +41,10 @@ const archiveLabel = kind === "professional" ? (en ? "Professional experience" :
             </a>
           )}
         </div>
+        {(showcase.role || showcase.summary) && <div class="space-y-1 max-w-3xl">
+          {showcase.role && <p class="text-sm font-medium">{en ? "Contribution" : "Participación"}: {showcase.role}</p>}
+          {showcase.summary && <p class="text-sm text-muted leading-relaxed">{showcase.summary}</p>}
+        </div>}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {showcase.images.map((image, index) => (
             <figure class:list={["space-y-2 min-w-0", index === 0 && "md:col-span-2"]}>

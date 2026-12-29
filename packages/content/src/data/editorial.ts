@@ -13,6 +13,8 @@ export interface EditorialShowcase {
   id: string;
   title: string;
   href?: string;
+  role?: string;
+  summary?: string;
   images: EditorialScreenshot[];
 }
 
@@ -24,6 +26,7 @@ export interface EditorialCopy {
   summary: string;
   status?: string;
   role?: string;
+  period?: string;
   sections: { heading: string; body: string }[];
   links?: { label: string; href: string }[];
   showcases?: EditorialShowcase[];
@@ -31,6 +34,7 @@ export interface EditorialCopy {
 export interface EditorialEntry {
   id: string;
   kind: EditorialKind;
+  initiativeGroup?: "leadership";
   tags: string[];
   es: EditorialCopy;
   en: EditorialCopy;
@@ -104,11 +108,12 @@ export const editorialEntries: EditorialEntry[] = [
     id: "institutional-development", kind: "professional", tags: ["JavaScript", "TypeScript", "APIs", "SQL", "UX/UI"],
     es: {
       slug: "desarrollo-institucional", title: "Desarrollo institucional", category: "Gestión · Transformación digital",
-      summary: "Soluciones digitales para organizar información, optimizar procesos administrativos y facilitar la atención institucional.",
+      summary: "Soluciones digitales para vigilancia epidemiológica, información pública y gestión institucional, con participación en proyectos de GERESA Loreto, el IIAP y la Escuela de Postgrado UNAP.",
       role: "Desarrollo de software, interfaces y automatización de procesos",
       sections: [
         { heading: "El reto", body: "Los procesos administrativos y académicos involucran diferentes roles, reglas de negocio y documentos. Cuando esa información se dispersa, es más difícil coordinar tareas y consultar el estado de una solicitud." },
         { heading: "Mi participación", body: "He participado en el desarrollo y mejora de plataformas de gestión académica e institucional, trabajando en interfaces, flujos de registro, consulta de información, validaciones y coordinación de funcionalidades. El diseño busca que cada responsable comprenda qué necesita hacer y qué información puede consultar." },
+        { heading: "Escuela de Postgrado UNAP", body: "Mi experiencia profesional incluye la colaboración en sistemas de admisión, mesa de partes, agenda de sustentaciones, intranet y otros procesos académicos. Se mencionan como participación institucional, sin atribuirme su autoría exclusiva." },
         { heading: "Enfoque técnico", body: "Modelo los flujos y permisos antes de seleccionar componentes. Las reglas de negocio, la trazabilidad y la validación deben acompañar una interfaz accesible. El trabajo se realiza en colaboración con los equipos responsables de cada proceso." }
       ],
       showcases: [{
@@ -119,16 +124,45 @@ export const editorialEntries: EditorialEntry[] = [
           { src: "/images/projects/geresa/mapa-riesgo.webp", alt: "Mapa de riesgo epidemiológico por distritos de Loreto con puntos de establecimientos de salud y filtros.", caption: "Mapa de riesgo por distritos y establecimientos de salud.", width: 1903, height: 939 },
           { src: "/images/projects/geresa/satelite.webp", alt: "Vista satelital de Perú con imagen infrarroja GOES-19 de SENAMHI y controles temporales.", caption: "Monitoreo satelital con imágenes de SENAMHI y controles de secuencias temporales.", width: 1914, height: 937 }
         ]
+      }, {
+        id: "cnpp-otca",
+        title: "Portal CNPP-OTCA · IIAP",
+        role: "Desarrollo web",
+        summary: "Portal de la Comisión Nacional Permanente Peruana para consultar información institucional, sesiones, actas y documentos vinculados al Tratado de Cooperación Amazónica.",
+        images: [
+          {
+            src: "/images/projects/cnpp-otca/inicio.webp",
+            width: 1600,
+            height: 882,
+            alt: "Portada del portal de la Comisión Nacional Permanente Peruana con paisaje amazónico.",
+            caption: "Página de inicio del portal institucional."
+          },
+          {
+            src: "/images/projects/cnpp-otca/amazonia.webp",
+            width: 1817,
+            height: 854,
+            alt: "Sección sobre la cooperación amazónica, países miembros y ejes temáticos de la OTCA.",
+            caption: "Contexto de la cooperación amazónica y ejes temáticos."
+          },
+          {
+            src: "/images/projects/cnpp-otca/comision.webp",
+            width: 1631,
+            height: 904,
+            alt: "Directorio de instituciones integrantes de la Comisión con filtros y enlaces a documentos.",
+            caption: "Directorio institucional y consulta de designaciones."
+          }
+        ]
       }],
-      links: [{ label: "Consultar un portal institucional público", href: "https://admision.postgradounap.edu.pe/" }]
+      links: [{ label: "Portal de admisión · Escuela de Postgrado UNAP", href: "https://admision.postgradounap.edu.pe/" }]
     },
     en: {
       slug: "institutional-development", title: "Institutional development", category: "Management · Digital transformation",
-      summary: "Digital solutions for organizing information, improving administrative workflows and institutional services.",
+      summary: "Digital solutions for epidemiological surveillance, public information and institutional workflows, with contributions to GERESA Loreto, IIAP and the UNAP Graduate School.",
       role: "Software development, interfaces and process automation",
       sections: [
         { heading: "The challenge", body: "Administrative and academic workflows involve different roles, business rules and documents. Fragmented information makes it harder to coordinate tasks and track a request." },
         { heading: "My contribution", body: "I have contributed to academic and institutional management platforms, working on interfaces, registration flows, information access, validations and coordination of features. The design aims to help each person understand what to do and what information they can access." },
+        { heading: "UNAP Graduate School", body: "My professional experience includes contributing to admissions, document intake, thesis defense scheduling, intranet and other academic workflows. These are institutional contributions, not claims of sole authorship." },
         { heading: "Technical approach", body: "I map workflows and permissions before selecting components. Business rules, traceability and validation should support an accessible interface. Development is carried out alongside the teams responsible for each process." }
       ],
       showcases: [{
@@ -139,33 +173,368 @@ export const editorialEntries: EditorialEntry[] = [
           { src: "/images/projects/geresa/mapa-riesgo.webp", alt: "Epidemiological risk map of Loreto districts with healthcare facility markers and filters.", caption: "Risk map by district and healthcare facility.", width: 1903, height: 939 },
           { src: "/images/projects/geresa/satelite.webp", alt: "Satellite view of Peru with SENAMHI GOES-19 infrared imagery and timeline controls.", caption: "Satellite monitoring with SENAMHI imagery and time-sequence controls.", width: 1914, height: 937 }
         ]
+      }, {
+        id: "cnpp-otca",
+        title: "CNPP-OTCA website · IIAP",
+        role: "Web development",
+        summary: "Website of the Peruvian National Permanent Commission for consulting institutional information, meetings, minutes and documents related to the Amazon Cooperation Treaty.",
+        images: [
+          {
+            src: "/images/projects/cnpp-otca/inicio.webp",
+            width: 1600,
+            height: 882,
+            alt: "Homepage of the Peruvian National Permanent Commission website with an Amazonian landscape.",
+            caption: "Institutional website homepage."
+          },
+          {
+            src: "/images/projects/cnpp-otca/amazonia.webp",
+            width: 1817,
+            height: 854,
+            alt: "Section on Amazonian cooperation, member countries and thematic areas.",
+            caption: "Amazonian cooperation context and thematic areas."
+          },
+          {
+            src: "/images/projects/cnpp-otca/comision.webp",
+            width: 1631,
+            height: 904,
+            alt: "Directory of Commission member institutions with filters and document links.",
+            caption: "Institutional directory and appointment documents."
+          }
+        ]
       }],
-      links: [{ label: "View a public institutional portal", href: "https://admision.postgradounap.edu.pe/" }]
+      links: [{ label: "Admissions portal · UNAP Graduate School", href: "https://admision.postgradounap.edu.pe/" }]
     }
   },
   {
-    id: "medical-education", kind: "professional", tags: ["TypeScript", "UX/UI", "Product Design", "Motion"],
+    id: "medical-education",
+    kind: "professional",
+    tags: [
+      "Technical Leadership",
+      "TypeScript",
+      "Frontend",
+      "UX/UI",
+      "EdTech"
+    ],
     es: {
-      slug: "tecnologia-educativa-medica", title: "Tecnología educativa médica", category: "Educación · Salud",
-      summary: "Experiencias digitales que facilitan el aprendizaje, la práctica y la preparación académica de profesionales de la salud.",
-      role: "Diseño de producto, interacción y desarrollo frontend",
+      slug: "tecnologia-educativa-medica",
+      title: "MedMind · Tecnología educativa médica",
+      category: "Educación · Salud",
+      summary: "MedMind combina tecnología educativa, aprendizaje adaptativo y acompañamiento profesional para la preparación del ENAM y el Residentado Médico en Perú.",
+      role: "Liderazgo técnico y desarrollo frontend",
+      period: "Desde julio de 2025",
       sections: [
-        { heading: "El contexto", body: "La preparación médica exige organizar recursos, practicar preguntas y entender el progreso de aprendizaje. El software debe reducir la fricción para que la atención permanezca en el estudio." },
-        { heading: "Mi participación", body: "He contribuido al diseño de interfaces y desarrollo de funcionalidades educativas, con especial interés en estructurar recorridos, prácticas, simulacros y recursos en experiencias claras y consistentes." },
-        { heading: "Enfoque de producto", body: "Cada pantalla debe comunicar qué estudiar, qué hacer a continuación y cómo interpretar el progreso. La interfaz, los estados del sistema y la accesibilidad son parte de la solución, no una capa decorativa." }
+        {
+          heading: "El contexto",
+          body: "La plataforma orienta la preparación médica a través de recursos digitales, práctica, recorridos de aprendizaje y evaluación del rendimiento."
+        },
+        {
+          heading: "Mi participación",
+          body: "Participo en el liderazgo técnico y el desarrollo frontend, colaborando en la evolución de interfaces y funcionalidades educativas con el equipo de MedMind. Mi contribución se enfoca en la experiencia de aprendizaje y la implementación técnica de sus interfaces."
+        },
+        {
+          heading: "Trabajo en equipo",
+          body: "MedMind es una plataforma de su organización y equipo. Las capturas documentan mi participación profesional, no una atribución de autoría o propiedad exclusiva."
+        }
       ],
-      links: [{ label: "Conocer la plataforma educativa", href: "https://medmind.com.pe/" }]
+      showcases: [
+        {
+          id: "medmind",
+          title: "MedMind · Plataforma educativa",
+          href: "https://medmind.com.pe/",
+          images: [
+            {
+              src: "/images/projects/medmind/inicio.webp",
+              width: 1600,
+              height: 911,
+              alt: "Página pública de MedMind para la preparación médica.",
+              caption: "Portal público de MedMind."
+            },
+            {
+              src: "/images/projects/medmind/intranet.webp",
+              width: 1900,
+              height: 891,
+              alt: "Intranet de estudiante de MedMind con recursos, metas y seguimiento en cuenta de demostración.",
+              caption: "Intranet del estudiante y herramientas de aprendizaje. Cuenta de demostración."
+            },
+            {
+              src: "/images/projects/medmind/practica.webp",
+              width: 1523,
+              height: 947,
+              alt: "Recorrido de práctica inteligente de Pediatría con nodos de aprendizaje e indicadores de avance en cuenta de demostración.",
+              caption: "Recorrido de práctica inteligente y seguimiento de aprendizaje. Cuenta de demostración."
+            }
+          ]
+        }
+      ],
+      links: [
+        {
+          label: "Conocer MedMind",
+          href: "https://medmind.com.pe/"
+        }
+      ]
     },
     en: {
-      slug: "medical-education", title: "Medical education technology", category: "Education · Healthcare",
-      summary: "Digital experiences that support learning, practice and academic preparation for health professionals.",
-      role: "Product design, interaction and frontend development",
+      slug: "medical-education",
+      title: "MedMind · Medical education technology",
+      category: "Education · Healthcare",
+      summary: "MedMind combines educational technology, adaptive learning and professional support for ENAM and medical residency exam preparation in Peru.",
+      role: "Technical leadership and frontend development",
+      period: "Since July 2025",
       sections: [
-        { heading: "Context", body: "Medical exam preparation requires organizing resources, practicing questions and understanding learning progress. Software should reduce friction so attention remains on studying." },
-        { heading: "My contribution", body: "I have contributed to interface design and educational features, focusing on structuring learning paths, practice, simulations and resources into clear and consistent experiences." },
-        { heading: "Product approach", body: "Each screen should communicate what to study, what to do next and how to interpret progress. Interfaces, system states and accessibility are part of the solution, not decoration." }
+        {
+          heading: "Context",
+          body: "The platform supports medical exam preparation through digital resources, practice, learning paths and performance assessment."
+        },
+        {
+          heading: "My contribution",
+          body: "I contribute technical leadership and frontend development, working with the MedMind team to evolve interfaces and educational features. My work focuses on learning experiences and the technical implementation of their interfaces."
+        },
+        {
+          heading: "Teamwork",
+          body: "MedMind is a platform of its organization and team. These screenshots document my professional contribution, not sole authorship or ownership."
+        }
       ],
-      links: [{ label: "Explore the educational platform", href: "https://medmind.com.pe/" }]
+      showcases: [
+        {
+          id: "medmind",
+          title: "MedMind · Educational platform",
+          href: "https://medmind.com.pe/",
+          images: [
+            {
+              src: "/images/projects/medmind/inicio.webp",
+              width: 1600,
+              height: 911,
+              alt: "Public MedMind homepage for medical exam preparation.",
+              caption: "Public MedMind website."
+            },
+            {
+              src: "/images/projects/medmind/intranet.webp",
+              width: 1900,
+              height: 891,
+              alt: "MedMind student portal with resources, goals and progress tracking in a demo account.",
+              caption: "Student portal and learning tools. Demo account."
+            },
+            {
+              src: "/images/projects/medmind/practica.webp",
+              width: 1523,
+              height: 947,
+              alt: "Pediatrics learning path featuring practice nodes and progress indicators in a demo account.",
+              caption: "Intelligent practice and learning progress. Demo account."
+            }
+          ]
+        }
+      ],
+      links: [
+        {
+          label: "Discover MedMind",
+          href: "https://medmind.com.pe/"
+        }
+      ]
+    }
+  },
+  {
+    id: "selva-stack",
+    kind: "initiative",
+    initiativeGroup: "leadership",
+    tags: [
+      "Leadership",
+      "CivicTech",
+      "Social Innovation",
+      "Amazonía"
+    ],
+    es: {
+      slug: "selva-stack",
+      title: "Selva Stack",
+      seoTitle: "Selva Stack · Vicepresidencia e innovación tecnológica amazónica",
+      category: "Liderazgo · Innovación tecnológica",
+      summary: "Organización de Loreto que impulsa el talento digital amazónico mediante proyectos tecnológicos reales, formación práctica y soluciones con propósito social.",
+      role: "Vicepresidente y miembro fundador",
+      period: "Desde el 6 de noviembre de 2026",
+      sections: [
+        {
+          heading: "La organización",
+          body: "Selva Stack promueve la construcción de tecnología adaptada al contexto amazónico, conectando el aprendizaje práctico de jóvenes con necesidades de comunidades, instituciones y organizaciones."
+        },
+        {
+          heading: "Mi participación",
+          body: "Desde la vicepresidencia y como miembro fundador, contribuyo a promover la innovación, impulsar iniciativas tecnológicas, acompañar sus avances y representar proyectos colaborativos. Mi enfoque es conectar talento, tecnología y oportunidades desde Loreto."
+        },
+        {
+          heading: "Una iniciativa colaborativa",
+          body: "EcoAlerta Loreto es una de las iniciativas de Selva Stack. Mi participación se centra en el seguimiento de avances y la presentación y promoción del proyecto como parte de un esfuerzo de equipo."
+        }
+      ],
+      links: [
+        {
+          label: "Conocer Selva Stack",
+          href: "https://www.selvastack.org.pe/es"
+        }
+      ]
+    },
+    en: {
+      slug: "selva-stack",
+      title: "Selva Stack",
+      seoTitle: "Selva Stack · Vice presidency and Amazonian technology innovation",
+      category: "Leadership · Technology innovation",
+      summary: "An organization in Loreto that supports Amazonian digital talent through real technology projects, practical training and solutions with social purpose.",
+      role: "Vice President and founding member",
+      period: "Since November 6, 2026",
+      sections: [
+        {
+          heading: "The organization",
+          body: "Selva Stack promotes technology adapted to the Amazonian context, connecting practical learning for young people with the needs of communities, institutions and organizations."
+        },
+        {
+          heading: "My contribution",
+          body: "As Vice President and a founding member, I contribute to promoting innovation, advancing technology initiatives, following their progress and presenting collaborative projects. My focus is connecting talent, technology and opportunities from Loreto."
+        },
+        {
+          heading: "A collaborative initiative",
+          body: "EcoAlerta Loreto is one of Selva Stack’s initiatives. My contribution focuses on following its progress, presenting and promoting the project as part of a team effort."
+        }
+      ],
+      links: [
+        {
+          label: "Discover Selva Stack",
+          href: "https://www.selvastack.org.pe/es"
+        }
+      ]
+    }
+  },
+  {
+    id: "ecoalerta",
+    kind: "initiative",
+    initiativeGroup: "leadership",
+    tags: [
+      "CivicTech",
+      "Environmental Monitoring",
+      "Project Promotion"
+    ],
+    es: {
+      slug: "ecoalerta",
+      title: "EcoAlerta Loreto",
+      seoTitle: "EcoAlerta Loreto: tecnología y participación ambiental",
+      category: "Innovación social · Medioambiente",
+      status: "Iniciativa colaborativa",
+      summary: "Proyecto de Selva Stack que conecta participación ciudadana y tecnología para identificar y monitorear focos de contaminación en la Amazonía peruana.",
+      role: "Seguimiento de avances, promoción y presentación del proyecto",
+      sections: [
+        {
+          heading: "La iniciativa",
+          body: "EcoAlerta ofrece una plataforma web y aplicación móvil con reportes ambientales geolocalizados, visualización de información y seguimiento de incidentes. La iniciativa cuenta con el apoyo de Impacto Bicentenario y Wildlife Conservation Society (WCS)."
+        },
+        {
+          heading: "Mi participación",
+          body: "Como vicepresidente y miembro fundador de Selva Stack, acompaño el seguimiento de avances y contribuyo a la promoción y presentación de EcoAlerta."
+        },
+        {
+          heading: "Autoría colaborativa",
+          body: "El proyecto es fruto del trabajo del equipo de Selva Stack. Mi participación se enmarca en el liderazgo organizacional y no implica atribuirme la autoría técnica exclusiva de la aplicación."
+        }
+      ],
+      showcases: [
+        {
+          id: "ecoalerta",
+          title: "EcoAlerta Loreto · Plataforma web y aplicación móvil",
+          href: "https://ecoalerta.selvastack.org.pe/",
+          images: [
+            {
+              src: "/images/projects/ecoalerta/app.webp",
+              width: 1294,
+              height: 678,
+              alt: "Presentación de la aplicación móvil EcoAlerta para reportar incidentes ambientales.",
+              caption: "Aplicación móvil y monitoreo ambiental."
+            },
+            {
+              src: "/images/projects/ecoalerta/reportes.webp",
+              width: 1887,
+              height: 926,
+              alt: "Mapa de calor de reportes ambientales en Iquitos con filtros de fecha, estado y residuos.",
+              caption: "Mapa de calor y exploración de reportes ciudadanos."
+            },
+            {
+              src: "/images/projects/ecoalerta/puntos-criticos.webp",
+              width: 1895,
+              height: 925,
+              alt: "Mapa de puntos críticos de residuos y panel de recurrencia de reportes.",
+              caption: "Consulta de puntos críticos y reportes recurrentes."
+            }
+          ]
+        }
+      ],
+      links: [
+        {
+          label: "Conocer EcoAlerta",
+          href: "https://ecoalerta.selvastack.org.pe/"
+        },
+        {
+          label: "Conocer Selva Stack",
+          href: "https://www.selvastack.org.pe/es"
+        }
+      ]
+    },
+    en: {
+      slug: "ecoalerta",
+      title: "EcoAlerta Loreto",
+      seoTitle: "EcoAlerta Loreto: technology and environmental participation",
+      category: "Social innovation · Environment",
+      status: "Collaborative initiative",
+      summary: "A Selva Stack project connecting citizen participation and technology to identify and monitor pollution hotspots in the Peruvian Amazon.",
+      role: "Project progress monitoring, promotion and presentation",
+      sections: [
+        {
+          heading: "The initiative",
+          body: "EcoAlerta offers a web platform and mobile app with geolocated environmental reports, information visualization and incident tracking. The initiative has support from Impacto Bicentenario and the Wildlife Conservation Society (WCS)."
+        },
+        {
+          heading: "My contribution",
+          body: "As Vice President and a founding member of Selva Stack, I follow project progress and contribute to EcoAlerta’s promotion and presentation."
+        },
+        {
+          heading: "Collaborative authorship",
+          body: "The project reflects the work of the Selva Stack team. My contribution is part of organizational leadership, not a claim of sole technical authorship of the app."
+        }
+      ],
+      showcases: [
+        {
+          id: "ecoalerta",
+          title: "EcoAlerta Loreto · Web platform and mobile app",
+          href: "https://ecoalerta.selvastack.org.pe/",
+          images: [
+            {
+              src: "/images/projects/ecoalerta/app.webp",
+              width: 1294,
+              height: 678,
+              alt: "EcoAlerta mobile app presentation for reporting environmental incidents.",
+              caption: "Mobile app and environmental monitoring."
+            },
+            {
+              src: "/images/projects/ecoalerta/reportes.webp",
+              width: 1887,
+              height: 926,
+              alt: "Heatmap of environmental reports in Iquitos with date, status and waste filters.",
+              caption: "Heatmap and citizen report exploration."
+            },
+            {
+              src: "/images/projects/ecoalerta/puntos-criticos.webp",
+              width: 1895,
+              height: 925,
+              alt: "Map of critical waste hotspots with a panel of recurring reports.",
+              caption: "Critical hotspots and recurring reports."
+            }
+          ]
+        }
+      ],
+      links: [
+        {
+          label: "Discover EcoAlerta",
+          href: "https://ecoalerta.selvastack.org.pe/"
+        },
+        {
+          label: "Discover Selva Stack",
+          href: "https://www.selvastack.org.pe/es"
+        }
+      ]
     }
   },
   {
@@ -229,29 +598,6 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "The proposal", body: "BROFIT explores access through passes and memberships, with a gym catalog and clear usage rules for users and establishments." },
         { heading: "Product status", body: "The proposal is in design and development. Partnerships, pricing and access options need validation before the service is offered." }
       ]
-    }
-  },
-  {
-    id: "ecoalerta", kind: "initiative", tags: ["CivicTech", "Mapas", "UX/UI"],
-    es: {
-      slug: "ecoalerta", title: "EcoAlerta", seoTitle: "EcoAlerta: tecnología y participación ambiental", category: "Innovación social · Medioambiente", status: "Iniciativa colaborativa",
-      summary: "Proyecto colaborativo que conecta participación ciudadana y tecnología para aportar a la conservación ambiental.",
-      sections: [
-        { heading: "El reto", body: "Los problemas ambientales que observan los ciudadanos necesitan canales claros para ser documentados y visibilizados. El acceso a internet es una consideración importante en el contexto amazónico." },
-        { heading: "La propuesta", body: "La iniciativa plantea reportes con fotografías y ubicación, con una experiencia sencilla y un flujo que tenga en cuenta la conectividad intermitente." },
-        { heading: "Mi enfoque", body: "Desde el desarrollo de software y producto, el objetivo es organizar el flujo de reporte y la visualización sin exponer datos innecesarios. Es una iniciativa colaborativa de Selva Stack; no se presentan como operativas funcionalidades cuya implementación no se ha verificado." }
-      ],
-      links: [{ label: "Conocer EcoAlerta", href: "https://ecoalerta.selvastack.org.pe/" }]
-    },
-    en: {
-      slug: "ecoalerta", title: "EcoAlerta", seoTitle: "EcoAlerta: technology and environmental participation", category: "Social innovation · Environment", status: "Collaborative initiative",
-      summary: "A collaborative initiative connecting citizen participation with technology to support environmental conservation.",
-      sections: [
-        { heading: "The challenge", body: "Environmental issues observed by citizens need clear ways to be documented and made visible. Connectivity is an important consideration in the Amazonian context." },
-        { heading: "The proposal", body: "The initiative proposes reports with photos and locations, a straightforward experience and a workflow that considers intermittent connectivity." },
-        { heading: "My approach", body: "From software and product development, the goal is to organize reporting and visualization without exposing unnecessary data. It is a collaborative Selva Stack initiative; unverified features are not presented as operational." }
-      ],
-      links: [{ label: "Discover EcoAlerta", href: "https://ecoalerta.selvastack.org.pe/" }]
     }
   },
   {
@@ -362,7 +708,7 @@ export const editorialEntries: EditorialEntry[] = [
 ];
 
 export function getEditorialEntries(locale: SupportedLocale, kind: EditorialKind) {
-  return editorialEntries.filter((entry) => entry.kind === kind).map((entry) => ({ ...entry[locale], id: entry.id, kind, tags: entry.tags }));
+  return editorialEntries.filter((entry) => entry.kind === kind).map((entry) => ({ ...entry[locale], id: entry.id, kind, tags: entry.tags, initiativeGroup: entry.initiativeGroup }));
 }
 
 export function getEditorialPath(kind: EditorialKind, slug: string, locale: SupportedLocale) {
