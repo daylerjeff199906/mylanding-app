@@ -43,3 +43,48 @@ La declaración de OAI-SearchBot permite rastreo de búsqueda; no obliga a ChatG
 - Tras aprobar y desplegar, enviar el sitemap en Google Search Console y Bing Webmaster Tools. Solicitar indexación de inicio, servicios, proyectos e iniciativas principales; comprobar que no hay bloqueos, errores de cobertura ni URLs duplicadas.
 - Mantener identidad profesional, ubicación, especialidad y dominio consistentes en perfiles públicos (GitHub, LinkedIn, etc.). Conseguir menciones genuinas de proyectos, comunidades y colaboraciones con autorización; no publicar referencias no verificadas.
 - Medir impresiones, clics y consultas locales en Search Console (por ejemplo, «desarrollador de software en Iquitos»). Comprobar periódicamente citas y resultados de búsqueda con ChatGPT, sin asumir que la indexación garantiza una recomendación. Evitar páginas duplicadas o relleno de palabras clave.
+
+## IndexNow: notificación a Bing y motores participantes
+
+La clave pública de propiedad se publica en la raíz de `www.josesantos.site`
+mediante el archivo de texto en `apps/web/public/`. No es una credencial
+de acceso a la cuenta; debe poder leerse vía HTTPS. El build genera
+`indexnow-manifest.json` a partir de las páginas canónicas del sitemap,
+con huellas SHA-256 del HTML compilado y el SHA de despliegue de Vercel
+cuando está disponible. El manifiesto no se agrega al sitemap.
+
+El workflow **IndexNow (production)** de GitHub Actions escucha eventos
+`vercel.deployment.success` y `vercel.deployment.promoted` para producción
+con un SHA de Git; la ejecución manual está limitada a `main`. Comprueba el dominio canónico, la clave pública, el
+sitemap, el manifiesto y el commit publicado antes de enviar URLs. No envía
+URLs de preview. Requiere habilitar GitHub Actions y los eventos de
+repository_dispatch de la integración Vercel con GitHub, así como las
+variables de sistema de Vercel (en particular `VERCEL_GIT_COMMIT_SHA`).
+
+La primera ejecución envía todas las páginas canónicas del sitemap;
+las siguientes comparan las huellas y notifican páginas nuevas, modificadas
+o retiradas. No se envían URLs sin cambios. El estado se conserva en la
+caché de Actions únicamente después de una respuesta aceptada (200 o 202);
+si GitHub elimina esa caché, el siguiente envío vuelve a establecer la
+línea base. Si el motor devuelve un error, no se guarda el nuevo estado.
+
+Pruebas locales sin llamar al servicio de IndexNow:
+
+```sh
+pnpm --filter @platform/web test:indexnow
+pnpm --filter @platform/web build
+pnpm --filter @platform/web verify:seo
+```
+
+Después de fusionar y confirmar el despliegue de producción, revisar
+**Actions → IndexNow (production)**. Si no se disparó automáticamente,
+ejecutarlo manualmente desde `main`. La opción `dry_run` valida la propiedad
+y muestra las URLs sin notificarlas ni cambiar la caché. No es necesario
+repetir envíos manuales de páginas ya notificadas.
+
+Verificar el sitemap en Bing Webmaster Tools y consultar el informe
+IndexNow. Una respuesta HTTP 200/202 confirma recepción, no garantiza
+indexación ni clasificación en las búsquedas.
+
+Referencias: https://www.indexnow.org/documentation y
+https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events.

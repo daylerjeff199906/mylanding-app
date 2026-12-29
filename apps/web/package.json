@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "astro dev --host",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/indexnow.mjs build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "test:indexnow": "node --test scripts/indexnow.test.mjs",
+    "indexnow:submit": "node scripts/indexnow.mjs submit"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
