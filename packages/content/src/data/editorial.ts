@@ -12,7 +12,7 @@ export interface EditorialScreenshot {
 export interface EditorialShowcase {
   id: string;
   title: string;
-  href: string;
+  href?: string;
   images: EditorialScreenshot[];
 }
 
@@ -111,6 +111,15 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "Mi participación", body: "He participado en el desarrollo y mejora de plataformas de gestión académica e institucional, trabajando en interfaces, flujos de registro, consulta de información, validaciones y coordinación de funcionalidades. El diseño busca que cada responsable comprenda qué necesita hacer y qué información puede consultar." },
         { heading: "Enfoque técnico", body: "Modelo los flujos y permisos antes de seleccionar componentes. Las reglas de negocio, la trazabilidad y la validación deben acompañar una interfaz accesible. El trabajo se realiza en colaboración con los equipos responsables de cada proceso." }
       ],
+      showcases: [{
+        id: "geresa",
+        title: "Sala situacional epidemiológica · GERESA Loreto",
+        images: [
+          { src: "/images/projects/geresa/dashboard.webp", alt: "Panel de vigilancia epidemiológica con mapa geoespacial de Loreto, filtros e indicadores agregados.", caption: "Panel de vigilancia y distribución geográfica de casos. Captura de interfaz, no un reporte vigente.", width: 1898, height: 935 },
+          { src: "/images/projects/geresa/mapa-riesgo.webp", alt: "Mapa de riesgo epidemiológico por distritos de Loreto con puntos de establecimientos de salud y filtros.", caption: "Mapa de riesgo por distritos y establecimientos de salud.", width: 1903, height: 939 },
+          { src: "/images/projects/geresa/satelite.webp", alt: "Vista satelital de Perú con imagen infrarroja GOES-19 de SENAMHI y controles temporales.", caption: "Monitoreo satelital con imágenes de SENAMHI y controles de secuencias temporales.", width: 1914, height: 937 }
+        ]
+      }],
       links: [{ label: "Consultar un portal institucional público", href: "https://admision.postgradounap.edu.pe/" }]
     },
     en: {
@@ -122,6 +131,15 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "My contribution", body: "I have contributed to academic and institutional management platforms, working on interfaces, registration flows, information access, validations and coordination of features. The design aims to help each person understand what to do and what information they can access." },
         { heading: "Technical approach", body: "I map workflows and permissions before selecting components. Business rules, traceability and validation should support an accessible interface. Development is carried out alongside the teams responsible for each process." }
       ],
+      showcases: [{
+        id: "geresa",
+        title: "Epidemiological surveillance dashboard · GERESA Loreto",
+        images: [
+          { src: "/images/projects/geresa/dashboard.webp", alt: "Epidemiological surveillance dashboard with geospatial map of Loreto, filters and aggregate indicators.", caption: "Surveillance dashboard and geographical case distribution. Interface screenshot, not a current report.", width: 1898, height: 935 },
+          { src: "/images/projects/geresa/mapa-riesgo.webp", alt: "Epidemiological risk map of Loreto districts with healthcare facility markers and filters.", caption: "Risk map by district and healthcare facility.", width: 1903, height: 939 },
+          { src: "/images/projects/geresa/satelite.webp", alt: "Satellite view of Peru with SENAMHI GOES-19 infrared imagery and timeline controls.", caption: "Satellite monitoring with SENAMHI imagery and time-sequence controls.", width: 1914, height: 937 }
+        ]
+      }],
       links: [{ label: "View a public institutional portal", href: "https://admision.postgradounap.edu.pe/" }]
     }
   },

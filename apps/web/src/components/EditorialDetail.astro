@@ -32,9 +32,11 @@ const archiveLabel = kind === "professional" ? (en ? "Professional experience" :
       <section id={showcase.id} class="pt-14 space-y-6 scroll-mt-20">
         <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-4">
           <h2 class="text-2xl sm:text-3xl font-sans font-medium tracking-tight">{showcase.title}</h2>
-          <a href={showcase.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm underline underline-offset-4">
-            {en ? "Visit website" : "Visitar sitio web"} <ArrowUpRight class="w-4 h-4" />
-          </a>
+          {showcase.href && (
+            <a href={showcase.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm underline underline-offset-4">
+              {en ? "Visit website" : "Visitar sitio web"} <ArrowUpRight class="w-4 h-4" />
+            </a>
+          )}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {showcase.images.map((image, index) => (

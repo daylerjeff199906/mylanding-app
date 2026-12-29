@@ -35,7 +35,7 @@ const home = en ? "/en" : "/";
             </h2>
             {entry.status && <span class="inline-block text-xs font-mono px-2 py-1 border border-border dark:border-white/10 rounded-sm text-muted">{entry.status}</span>}
             {entry.showcases && entry.showcases.length > 0 && (
-              <div class:list={["grid grid-cols-1 gap-3", entry.showcases.length > 1 && "sm:grid-cols-2"]}>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {entry.showcases.map((showcase) => showcase.images[0] && (
                   <a href={getEditorialPath(kind, entry.slug, locale) + "#" + showcase.id} class="block aspect-[2/1] rounded-sm overflow-hidden border border-border dark:border-white/10" aria-label={showcase.title}>
                     <img src={showcase.images[0].src} alt={showcase.images[0].alt} width={showcase.images[0].width} height={showcase.images[0].height} loading="lazy" decoding="async" class="block w-full h-full object-cover object-top" />
