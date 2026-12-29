@@ -93,9 +93,11 @@ export function getStructuredData({ pathname, locale, title, description }: Sche
         }
       },
       sameAs: Object.values(identity.profiles),
+      memberOf: { "@type": "Organization", name: "Selva Stack", url: "https://www.selvastack.org.pe/es" },
+      affiliation: { "@type": "Organization", name: "MedMind", url: "https://medmind.com.pe/" },
       knowsAbout: [
         "Software Development", "Frontend Architecture", "TypeScript", "React",
-        "Next.js", "Astro", "UX/UI Design", "Healthcare Informatics", "Amazonian Biodiversity Informatics"
+        "Next.js", "Astro", "UX/UI Design", "Healthcare Informatics", "Amazonian Biodiversity Informatics", "Technical Leadership", "Civic Technology"
       ],
       alumniOf: {
         "@type": "EducationalOrganization",
