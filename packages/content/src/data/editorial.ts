@@ -1,6 +1,20 @@
 import type { Project, SupportedLocale } from "@platform/types";
 
 export type EditorialKind = "professional" | "initiative" | "article";
+export interface EditorialScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface EditorialShowcase {
+  title: string;
+  href: string;
+  images: EditorialScreenshot[];
+}
+
 export interface EditorialCopy {
   slug: string;
   title: string;
@@ -11,6 +25,7 @@ export interface EditorialCopy {
   role?: string;
   sections: { heading: string; body: string }[];
   links?: { label: string; href: string }[];
+  showcases?: EditorialShowcase[];
 }
 export interface EditorialEntry {
   id: string;
@@ -32,6 +47,15 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "Mi participación", body: "Trabajé en desarrollo de interfaces, organización de información, visualización geográfica y componentes para consultar registros. En el ámbito de bioacústica, la arquitectura contempla metadatos, reproducción de audio y herramientas visuales para explorar los registros; en catálogos de fauna, el foco es facilitar la consulta de especies." },
         { heading: "El resultado que se puede explorar", body: "Las plataformas públicas permiten consultar colecciones científicas de la Amazonía. Las vinculaciones de abajo son referencias institucionales del trabajo; no representan una atribución exclusiva ni métricas de impacto." }
       ],
+      showcases: [{
+        title: "Colección de Anfibios y Reptiles · IIAP",
+        href: "https://vertebrados.iiap.gob.pe/",
+        images: [
+          { src: "/images/projects/anfibios-reptiles/inicio.webp", alt: "Portada de la colección científica de anfibios y reptiles del IIAP con una rana amazónica.", caption: "Página de inicio y acceso a la colección.", width: 1825, height: 886 },
+          { src: "/images/projects/anfibios-reptiles/galeria.webp", alt: "Vista de galería de ejemplares con fotografías y filtros taxonómicos.", caption: "Galería fotográfica y filtros de búsqueda.", width: 1648, height: 936 },
+          { src: "/images/projects/anfibios-reptiles/cuadricula.webp", alt: "Vista de cuadrícula del catálogo con nombres científicos, fechas de colecta y localidades.", caption: "Catálogo de ejemplares y metadatos científicos.", width: 1608, height: 941 }
+        ]
+      }],
       links: [{ label: "Explorar colección acústica", href: "https://fonoteca.iiap.gob.pe/" }, { label: "Explorar catálogo de fauna", href: "https://vertebrados.iiap.gob.pe/" }]
     },
     en: {
@@ -43,6 +67,15 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "My contribution", body: "I worked on interface development, information organization, geographic visualization and record exploration components. Bioacoustics architecture involves metadata, audio playback and visual exploration; wildlife catalogs focus on making species data easier to explore." },
         { heading: "What you can explore", body: "The public platforms make Amazonian scientific collections accessible. The links below are institutional references, not claims of sole authorship or measured impact." }
       ],
+      showcases: [{
+        title: "Amphibian and Reptile Collection · IIAP",
+        href: "https://vertebrados.iiap.gob.pe/",
+        images: [
+          { src: "/images/projects/anfibios-reptiles/inicio.webp", alt: "Homepage of the IIAP scientific collection of amphibians and reptiles featuring an Amazonian frog.", caption: "Homepage and collection access.", width: 1825, height: 886 },
+          { src: "/images/projects/anfibios-reptiles/galeria.webp", alt: "Specimen gallery with photographs and taxonomic filters.", caption: "Photo gallery and search filters.", width: 1648, height: 936 },
+          { src: "/images/projects/anfibios-reptiles/cuadricula.webp", alt: "Catalog grid displaying scientific names, collection dates and localities.", caption: "Specimen catalog and scientific metadata.", width: 1608, height: 941 }
+        ]
+      }],
       links: [{ label: "Explore acoustic collection", href: "https://fonoteca.iiap.gob.pe/" }, { label: "Explore wildlife catalog", href: "https://vertebrados.iiap.gob.pe/" }]
     }
   },

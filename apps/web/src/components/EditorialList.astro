@@ -34,6 +34,11 @@ const home = en ? "/en" : "/";
               <a href={getEditorialPath(kind, entry.slug, locale)} class="hover:text-muted transition-colors">{entry.title}</a>
             </h2>
             {entry.status && <span class="inline-block text-xs font-mono px-2 py-1 border border-border dark:border-white/10 rounded-sm text-muted">{entry.status}</span>}
+            {entry.showcases?.[0]?.images[0] && (
+              <a href={getEditorialPath(kind, entry.slug, locale)} class="block rounded-sm overflow-hidden border border-border dark:border-white/10">
+                <img src={entry.showcases[0].images[0].src} alt={entry.showcases[0].images[0].alt} width={entry.showcases[0].images[0].width} height={entry.showcases[0].images[0].height} loading="lazy" decoding="async" class="block w-full h-auto" />
+              </a>
+            )}
           </div>
           <div class="lg:col-span-5 space-y-3">
             <p class="text-sm text-muted leading-relaxed">{entry.summary}</p>
