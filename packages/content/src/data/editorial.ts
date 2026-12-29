@@ -10,6 +10,7 @@ export interface EditorialScreenshot {
 }
 
 export interface EditorialShowcase {
+  id: string;
   title: string;
   href: string;
   images: EditorialScreenshot[];
@@ -48,12 +49,22 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "El resultado que se puede explorar", body: "Las plataformas públicas permiten consultar colecciones científicas de la Amazonía. Las vinculaciones de abajo son referencias institucionales del trabajo; no representan una atribución exclusiva ni métricas de impacto." }
       ],
       showcases: [{
+        id: "anfibios-reptiles",
         title: "Colección de Anfibios y Reptiles · IIAP",
         href: "https://vertebrados.iiap.gob.pe/",
         images: [
           { src: "/images/projects/anfibios-reptiles/inicio.webp", alt: "Portada de la colección científica de anfibios y reptiles del IIAP con una rana amazónica.", caption: "Página de inicio y acceso a la colección.", width: 1825, height: 886 },
           { src: "/images/projects/anfibios-reptiles/galeria.webp", alt: "Vista de galería de ejemplares con fotografías y filtros taxonómicos.", caption: "Galería fotográfica y filtros de búsqueda.", width: 1648, height: 936 },
           { src: "/images/projects/anfibios-reptiles/cuadricula.webp", alt: "Vista de cuadrícula del catálogo con nombres científicos, fechas de colecta y localidades.", caption: "Catálogo de ejemplares y metadatos científicos.", width: 1608, height: 941 }
+        ]
+      }, {
+        id: "fonoteca",
+        title: "Fonoteca · IIAP",
+        href: "https://fonoteca.iiap.gob.pe/",
+        images: [
+          { src: "/images/projects/fonoteca/inicio.webp", alt: "Portada de la Fonoteca del IIAP, biblioteca acústica de fauna amazónica.", caption: "Página de inicio y acceso a la biblioteca acústica.", width: 1751, height: 852 },
+          { src: "/images/projects/fonoteca/catalogo.webp", alt: "Catálogo de registros sonoros con nombres científicos, taxonomía, procedencia y filtros.", caption: "Consulta de registros y metadatos científicos.", width: 1894, height: 935 },
+          { src: "/images/projects/fonoteca/audios.webp", alt: "Vista de grabaciones con fotografías de aves, espectrogramas y controles de reproducción.", caption: "Exploración de grabaciones, imágenes y espectrogramas.", width: 1894, height: 939 }
         ]
       }],
       links: [{ label: "Explorar colección acústica", href: "https://fonoteca.iiap.gob.pe/" }, { label: "Explorar catálogo de fauna", href: "https://vertebrados.iiap.gob.pe/" }]
@@ -68,12 +79,22 @@ export const editorialEntries: EditorialEntry[] = [
         { heading: "What you can explore", body: "The public platforms make Amazonian scientific collections accessible. The links below are institutional references, not claims of sole authorship or measured impact." }
       ],
       showcases: [{
+        id: "anfibios-reptiles",
         title: "Amphibian and Reptile Collection · IIAP",
         href: "https://vertebrados.iiap.gob.pe/",
         images: [
           { src: "/images/projects/anfibios-reptiles/inicio.webp", alt: "Homepage of the IIAP scientific collection of amphibians and reptiles featuring an Amazonian frog.", caption: "Homepage and collection access.", width: 1825, height: 886 },
           { src: "/images/projects/anfibios-reptiles/galeria.webp", alt: "Specimen gallery with photographs and taxonomic filters.", caption: "Photo gallery and search filters.", width: 1648, height: 936 },
           { src: "/images/projects/anfibios-reptiles/cuadricula.webp", alt: "Catalog grid displaying scientific names, collection dates and localities.", caption: "Specimen catalog and scientific metadata.", width: 1608, height: 941 }
+        ]
+      }, {
+        id: "fonoteca",
+        title: "Sound Archive · IIAP",
+        href: "https://fonoteca.iiap.gob.pe/",
+        images: [
+          { src: "/images/projects/fonoteca/inicio.webp", alt: "Homepage of the IIAP sound archive, an acoustic library of Amazonian wildlife.", caption: "Homepage and access to the acoustic library.", width: 1751, height: 852 },
+          { src: "/images/projects/fonoteca/catalogo.webp", alt: "Sound recording catalog with scientific names, taxonomy, localities and filters.", caption: "Browsing records and scientific metadata.", width: 1894, height: 935 },
+          { src: "/images/projects/fonoteca/audios.webp", alt: "Recording view with bird photographs, spectrograms and playback controls.", caption: "Exploring recordings, photographs and spectrograms.", width: 1894, height: 939 }
         ]
       }],
       links: [{ label: "Explore acoustic collection", href: "https://fonoteca.iiap.gob.pe/" }, { label: "Explore wildlife catalog", href: "https://vertebrados.iiap.gob.pe/" }]
