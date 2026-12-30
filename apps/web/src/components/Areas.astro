@@ -126,14 +126,11 @@ const socialLinks = [
       <div class="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px] h-[380px] sm:h-[420px] flex items-end justify-center select-none group">
         
         <!-- Círculo verde #39FF14 de fondo plano y nítido (sin reflejos ni brillos artificiales) -->
-        <div class="absolute bottom-0 w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] lg:w-[350px] lg:h-[350px] rounded-full overflow-hidden">
-          <img
-            src={bgCircleSrc}
-            alt=""
-            aria-hidden="true"
-            class="w-full h-full object-cover"
-          />
-        </div>
+        <div
+          aria-hidden="true"
+          class="absolute bottom-0 w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] lg:w-[350px] lg:h-[350px] rounded-full overflow-hidden bg-cover bg-center bg-no-repeat"
+          style={`background-image: url("${bgCircleSrc}");`}
+        ></div>
 
         <!-- Foto de perfil (me.png): Sobresale por arriba del círculo, y en la mitad inferior queda contenida en la curvatura circular -->
         <div 
@@ -152,16 +149,12 @@ const socialLinks = [
         </div>
 
         <!-- Capa B: Mitad inferior que se recorta exactamente dentro del círculo verde -->
-        <div class="absolute bottom-0 w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] lg:w-[350px] lg:h-[350px] rounded-full overflow-hidden pointer-events-none z-10">
-          <img
-            src={imageSrc}
-            alt=""
-            aria-hidden="true"
-            width="800"
-            height="800"
-            loading="eager"
-            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[95%] sm:w-[94%] max-w-none h-auto object-contain object-bottom grayscale contrast-[1.06] brightness-[0.98] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-700 ease-out"
-          />
+        <div aria-hidden="true" class="absolute bottom-0 w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] lg:w-[350px] lg:h-[350px] rounded-full overflow-hidden pointer-events-none z-10">
+          <!-- La capa inferior es decorativa: el retrato accesible ya está en la capa A. -->
+          <div
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[95%] sm:w-[94%] max-w-none h-full grayscale contrast-[1.06] brightness-[0.98] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-700 ease-out"
+            style={`background-image: url("${imageSrc}"); background-size: 100% auto; background-position: center bottom; background-repeat: no-repeat;`}
+          ></div>
         </div>
 
       </div>
